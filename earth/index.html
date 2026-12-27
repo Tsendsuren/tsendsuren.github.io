@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>EARTH // 1-YEAR COSMIC SCALE</title>
+  <meta name="description" content="Explore 4.54 billion years of Earth's history compressed into a single calendar year. Interactive timeline in English and Mongolian." />
+  <link rel="canonical" href="https://tsendsuren.github.io/earth/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tsendsuren.github.io/earth/" />
+  <meta property="og:title" content="Earth in One Year" />
+  <meta property="og:description" content="4.54 billion years of Earth's history as a single calendar year. All of recorded history fits in the last 40 seconds." />
+  <meta property="og:image" content="https://tsendsuren.github.io/earth/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Timeline of Earth's history shown as one calendar year, from January to December" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="mn_MN" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,6 +135,22 @@
       pointer-events: none;
     }
 
+    .hud-btn.tour-btn {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    /* Guided tour caption */
+    .tour-bar {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-hud);
+    }
+
     /* Floating Hover Tooltip */
     .hud-tooltip {
       background: var(--bg-glass);
@@ -169,6 +198,7 @@
   <!-- 1. TOP HUD BAR -->
   <header class="hud-surface border-b px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0">
     <div class="flex items-center gap-3 min-w-0">
+      <a href="../" class="hud-btn shrink-0" style="text-decoration: none;" data-i18n-title="homeTip" title="Tsendsuren Khurelbaatar: homepage" aria-label="Homepage">←<span class="hidden sm:inline" data-i18n="home"> Home</span></a>
       <div class="pulse-dot shrink-0"></div>
       <div class="min-w-0">
         <div class="font-mono-hud text-xs sm:text-sm font-bold tracking-wider truncate" style="color: var(--text-primary);" data-i18n="title">
@@ -213,6 +243,7 @@
   <!-- 2. QUICK-JUMP NAVIGATION BAR -->
   <nav class="hud-surface border-b px-3 py-2 flex items-center justify-between gap-2 z-20 shrink-0 overflow-x-auto no-scrollbar" aria-label="Quick-Jump Presets">
     <div class="flex items-center gap-1.5" id="presetBar">
+      <button id="tourBtn" class="hud-btn tour-btn" data-i18n="tour">▶ Play tour</button>
       <button class="hud-btn active" data-preset="full" data-i18n="full">Full Year</button>
       <button class="hud-btn" data-preset="lifeOxygen" data-i18n="lifeOxygen">Life &amp; Oxygen</button>
       <button class="hud-btn" data-preset="complexLife" data-i18n="complexLife">Complex Life (Nov–Dec)</button>
@@ -246,6 +277,25 @@
       <div id="ttTitle" class="text-xs font-bold mt-0.5" style="color: var(--text-primary);"></div>
       <div id="ttMeta" class="font-mono-hud text-[10px] mt-0.5" style="color: var(--text-secondary);"></div>
     </div>
+
+    <!-- Guided tour caption -->
+    <section id="tourBar" class="tour-bar hidden absolute left-3 right-3 bottom-3 mx-auto max-w-[640px] rounded-xl px-4 py-3 z-20">
+      <div aria-live="polite">
+        <div id="tourMeta" class="font-mono-hud text-[11px] font-semibold" style="color: var(--accent-cyan);"></div>
+        <div id="tourTitle" class="text-base font-bold mt-0.5" style="color: var(--text-primary);"></div>
+        <p id="tourDesc" class="text-xs leading-relaxed mt-0.5 mb-0" style="color: var(--text-secondary);"></p>
+      </div>
+      <div class="h-0.5 rounded mt-2 overflow-hidden" style="background: var(--border-subtle);">
+        <div id="tourProgress" class="h-full" style="background: var(--accent-emerald); width: 0; transition: width 0.4s ease;"></div>
+      </div>
+      <div class="flex items-center gap-1.5 mt-2">
+        <button id="tourPrev" class="hud-btn" data-i18n-title="prevTip" title="Previous Milestone">←</button>
+        <button id="tourPlay" class="hud-btn active"></button>
+        <button id="tourNext" class="hud-btn" data-i18n-title="nextTip" title="Next Milestone">→</button>
+        <span id="tourCount" class="font-mono-hud text-[10px] ml-1" style="color: var(--text-muted);"></span>
+        <button id="tourExit" class="hud-btn ml-auto" data-i18n="tourExit">End tour</button>
+      </div>
+    </section>
 
     <!-- 4. FLOATING / SLIDE-OVER INSPECTOR DRAWER -->
     <aside id="inspectorDrawer" class="inspector-drawer closed absolute top-3 right-3 w-[calc(100%-1.5rem)] max-w-[340px] rounded-xl p-4 z-30 flex flex-col gap-3">
@@ -318,6 +368,8 @@
         calTime: "Calendar Time", yearsAgo: "Years Ago", beforeMid: "Time Before Midnight (End of Dec 31)",
         close: "Close (Esc)", prev: "← Prev", next: "Next →", prevTip: "Previous Milestone", nextTip: "Next Milestone",
         zoomTo: "Zoom to Event", scrub: "DRAG OR CLICK MINIMAP TO SCRUB",
+        home: " Home", homeTip: "Tsendsuren Khurelbaatar: homepage",
+        tour: "▶ Play tour", tourExit: "End tour", play: "▶ Play", pause: "❚❚ Pause", replay: "↻ Replay",
         left40: "40 SEC LEFT", midnight: "Midnight", endOfYear: "Dec 31, midnight (Now)"
       },
       mn: {
@@ -333,6 +385,8 @@
         calTime: "Хуанлийн огноо", yearsAgo: "Хэдэн жилийн өмнө", beforeMid: "Шөнө дунд хүртэл (12-р сарын 31-ний төгсгөл)",
         close: "Хаах (Esc)", prev: "← Өмнөх", next: "Дараах →", prevTip: "Өмнөх үйл явдал", nextTip: "Дараагийн үйл явдал",
         zoomTo: "Ойртуулж харах", scrub: "ДООРХ ЗУРВАСЫГ ЧИРЖ ЭСВЭЛ ДАРЖ ШИЛЖИНЭ",
+        home: " Нүүр", homeTip: "Цэндсүрэн Хүрэлбаатар: нүүр хуудас",
+        tour: "▶ Аялал эхлүүлэх", tourExit: "Дуусгах", play: "▶ Тоглуулах", pause: "❚❚ Зогсоох", replay: "↻ Дахин үзэх",
         left40: "40 СЕКУНД ҮЛДЛЭЭ", midnight: "Шөнө дунд", endOfYear: "12-р сарын 31, шөнө дунд (Одоо)"
       }
     };
@@ -558,15 +612,17 @@
       return [ns, ne];
     }
 
-    function animateTo(s, e) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animRunning = false;
+    function animateTo(s, e, ease = 0.2) {
       const [ns, ne] = clampViewport(s, e);
-      animTarget = { start: ns, end: ne };
-      requestAnimationFrame(stepAnim);
+      animTarget = { start: ns, end: ne, ease: reducedMotion.matches ? 1 : ease };
+      if (!animRunning) { animRunning = true; requestAnimationFrame(stepAnim); }
     }
 
     function stepAnim() {
-      if (!animTarget) return;
-      const ease = 0.2;
+      if (!animTarget) { animRunning = false; return; }
+      const ease = animTarget.ease;
       viewStart += (animTarget.start - viewStart) * ease;
       viewEnd += (animTarget.end - viewEnd) * ease;
       if (Math.abs(animTarget.start - viewStart) < 0.05 && Math.abs(animTarget.end - viewEnd) < 0.05) {
@@ -575,7 +631,7 @@
         animTarget = null;
       }
       render();
-      if (animTarget) requestAnimationFrame(stepAnim);
+      requestAnimationFrame(stepAnim);
     }
 
     function resize() {
@@ -640,7 +696,9 @@
       document.getElementById("zoomFactorBadge").textContent = zoom >= 1000 ? `${(zoom / 1000).toFixed(1)}k×` : `${zoom.toFixed(zoom >= 10 ? 0 : 1)}×`;
 
       ctx.clearRect(0, 0, w, h);
-      const axisY = Math.round(h * 0.72);
+      // During the tour, lift the axis so its labels clear the caption
+      const tourH = document.getElementById("tourBar").offsetHeight;
+      const axisY = Math.round(tourH ? Math.max(120, Math.min(h * 0.72, h - tourH - 48)) : h * 0.72);
       const topY = 20;
       const isLight = document.documentElement.classList.contains("light");
 
@@ -683,6 +741,9 @@
         }
       } else {
         const first = Math.ceil(viewStart / tickSpec.step) * tickSpec.step;
+        // Skip tick labels that would touch the previous one or the final "Midnight"
+        let lastRight = -Infinity;
+        const endLimit = viewEnd >= TOTAL_SECONDS - 0.01 ? w - ctx.measureText(tr("midnight")).width - 8 : w;
         for (let t = first; t <= viewEnd; t += tickSpec.step) {
           const x = secToX(t, w);
           if (x < 0 || x > w) continue;
@@ -691,8 +752,13 @@
           ctx.strokeStyle = cssVar("--border-strong");
           ctx.beginPath(); ctx.moveTo(x, axisY); ctx.lineTo(x, axisY + 6); ctx.stroke();
           ctx.fillStyle = cssVar("--text-muted");
-          ctx.textAlign = x < 30 ? "left" : x > w - 30 ? "right" : "center";
-          ctx.fillText(formatTick(t, tickSpec.mode), x, axisY + 19);
+          const label = formatTick(t, tickSpec.mode);
+          const tw = ctx.measureText(label).width;
+          const lx = Math.max(0, Math.min(w - tw, x - tw / 2));
+          if (lx < lastRight + 8 || (t < TOTAL_SECONDS && lx + tw > endLimit)) continue;
+          ctx.textAlign = "left";
+          ctx.fillText(label, lx, axisY + 19);
+          lastRight = lx + tw;
         }
       }
 
@@ -894,9 +960,9 @@
     });
 
     // Presets
-    document.querySelectorAll("#presetBar .hud-btn").forEach((btn) => {
+    document.querySelectorAll("#presetBar [data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#presetBar .hud-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#presetBar [data-preset]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const [s, e] = PRESETS[btn.dataset.preset];
         animateTo(s, e);
@@ -1129,8 +1195,90 @@
       scrubMinimap(e.targetTouches[0].clientX);
     }, { passive: false }));
 
+    /* ==========================================================================
+       7. GUIDED TOUR
+       Each stop frames the event and everything after it, so the view
+       keeps closing in on midnight.
+       ========================================================================== */
+    const tourBar = document.getElementById("tourBar");
+    let tourStep = -1; // -1 = no tour
+    let tourPlaying = false;
+    let tourDone = false;
+    let tourTimer = null;
+
+    function fillTour() {
+      if (tourStep < 0) return;
+      const txt = msText(tourStep);
+      document.getElementById("tourMeta").textContent = `${txt.cal} · ${txt.age}`;
+      document.getElementById("tourTitle").textContent = txt.title;
+      document.getElementById("tourDesc").textContent = txt.desc;
+      document.getElementById("tourCount").textContent = `${tourStep + 1} / ${MILESTONES.length}`;
+      document.getElementById("tourProgress").style.width = `${((tourStep + 1) / MILESTONES.length) * 100}%`;
+      document.getElementById("tourPlay").textContent = tr(tourPlaying ? "pause" : tourDone ? "replay" : "play");
+    }
+    function tourGo(step) {
+      clearTimeout(tourTimer);
+      tourStep = Math.max(0, Math.min(MILESTONES.length - 1, step));
+      tourDone = false;
+      selectedIdx = tourStep;
+      hoveredIdx = -1;
+      mouseX = null;
+      tooltip.style.opacity = "0";
+      drawer.classList.add("closed");
+      document.querySelectorAll("#presetBar [data-preset]").forEach((b) => b.classList.remove("active"));
+      tourBar.classList.remove("hidden");
+      fillInspector();
+      fillTour();
+      const rem = TOTAL_SECONDS - MILESTONES[tourStep].sec;
+      animateTo(TOTAL_SECONDS - Math.min(TOTAL_SECONDS, Math.max(5, rem * 1.3)), TOTAL_SECONDS, 0.07);
+      if (tourPlaying) {
+        tourTimer = setTimeout(() => {
+          if (tourStep < MILESTONES.length - 1) tourGo(tourStep + 1);
+          else { tourPlaying = false; tourDone = true; fillTour(); }
+        }, 3000 + msText(tourStep).desc.length * 40);
+      }
+    }
+    function pauseTour() {
+      if (!tourPlaying) return;
+      clearTimeout(tourTimer);
+      tourPlaying = false;
+      fillTour();
+    }
+    function toggleTour() {
+      if (tourPlaying) { pauseTour(); return; }
+      tourPlaying = true;
+      tourGo(tourDone ? 0 : tourStep);
+    }
+    function endTour() {
+      clearTimeout(tourTimer);
+      tourStep = -1;
+      tourPlaying = tourDone = false;
+      tourBar.classList.add("hidden");
+      render();
+    }
+    document.getElementById("tourBtn").addEventListener("click", () => {
+      if (measureMode) measureBtn.click();
+      tourPlaying = true;
+      tourGo(0);
+    });
+    document.getElementById("tourPlay").addEventListener("click", toggleTour);
+    document.getElementById("tourPrev").addEventListener("click", () => tourGo(tourStep - 1));
+    document.getElementById("tourNext").addEventListener("click", () => tourGo(tourStep + 1));
+    document.getElementById("tourExit").addEventListener("click", endTour);
+    // Exploring by hand pauses the tour
+    [canvas, minimap].forEach((el) => ["pointerdown", "wheel"].forEach((type) => el.addEventListener(type, pauseTour, { passive: true })));
+    document.querySelectorAll("#presetBar [data-preset], #zoomInBtn, #zoomOutBtn, #measureBtn, #eraLegendMini").forEach((el) => el.addEventListener("click", pauseTour));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pauseTour(); });
+
     // Keyboard shortcuts
     window.addEventListener("keydown", (e) => {
+      if (tourStep >= 0) {
+        if (e.key === "ArrowLeft") { tourGo(tourStep - 1); return; }
+        if (e.key === "ArrowRight") { tourGo(tourStep + 1); return; }
+        if (e.key === "Escape") { endTour(); return; }
+        if (e.key === " " && !e.target.closest("button, a")) { e.preventDefault(); toggleTour(); return; }
+        if (["+", "=", "-", "r", "R"].includes(e.key)) pauseTour();
+      }
       const span = viewEnd - viewStart;
       if (e.key === "ArrowLeft") animateTo(viewStart - span * 0.25, viewEnd - span * 0.25);
       else if (e.key === "ArrowRight") animateTo(viewStart + span * 0.25, viewEnd + span * 0.25);
@@ -1173,6 +1321,7 @@
       tooltip.style.opacity = "0";
       updateMeasureText();
       fillInspector();
+      fillTour();
       resize();
     }
     document.getElementById("langBtn").addEventListener("click", () => {

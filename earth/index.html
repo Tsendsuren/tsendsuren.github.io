@@ -266,7 +266,7 @@
           <div id="insAge" class="text-[11px] font-semibold mt-0.5" style="color: var(--accent-emerald);">~5.8 ka</div>
         </div>
         <div class="p-2 rounded-lg border col-span-2" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
-          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Time Before Midnight (Dec 31, 12:00 AM)</div>
+          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Time Before Midnight (End of Dec 31)</div>
           <div id="insBeforeMidnight" class="text-[11px] font-semibold mt-0.5" style="color: var(--accent-amber);">40.0 seconds</div>
         </div>
       </div>
@@ -358,7 +358,7 @@
 
     function formatCalendar(totalSec, includeDecimals = false) {
       const sc = Math.max(0, Math.min(TOTAL_SECONDS, totalSec));
-      if (sc >= TOTAL_SECONDS) return "Dec 31, 12:00:00 AM (Now)";
+      if (sc >= TOTAL_SECONDS) return "Dec 31, midnight (Now)";
       let dayRem = Math.floor(sc / 86400);
       let mIdx = 0;
       while (mIdx < 11 && dayRem >= MONTH_DAYS[mIdx]) {
@@ -397,16 +397,16 @@
     const MILESTONES = [
       { title: "Earth Forms",                    era: "Hadean",      color: "#f43f5e", sec: dateToSec(1, 1, 0, 0, 0),       age: "~4.54 Ga",  cal: "Jan 1, 12:00:00 AM",  minSpan: Infinity, desc: "Accretion of dust and planetesimals around the young Sun forms proto-Earth, starting the 1-year cosmic clock." },
       { title: "Earliest Life",                  era: "Archean",     color: "#f59e0b", sec: dateToSec(2, 25, 0, 0, 0),      age: "~3.85 Ga",  cal: "Feb 25",              minSpan: Infinity, desc: "Simple single-celled prokaryotic organisms emerge in Earth's primordial oceans." },
-      { title: "Great Oxidation Event",          era: "Proterozoic", color: "#10b981", sec: dateToSec(6, 20, 0, 0, 0),      age: "~2.45 Ga",  cal: "Jun 20",              minSpan: Infinity, desc: "Photosynthetic cyanobacteria release vast amounts of free oxygen, reshaping Earth's atmosphere." },
-      { title: "First Eukaryotes",               era: "Proterozoic", color: "#10b981", sec: dateToSec(7, 10, 0, 0, 0),      age: "~2.1 Ga",   cal: "Jul 10",              minSpan: Infinity, desc: "Complex cells with nuclei and organelles appear, paving the way for all multicellular life." },
+      { title: "Great Oxidation Event",          era: "Proterozoic", color: "#10b981", sec: dateToSec(6, 18, 0, 0, 0),      age: "~2.45 Ga",  cal: "Jun 18",              minSpan: Infinity, desc: "Photosynthetic cyanobacteria release vast amounts of free oxygen, reshaping Earth's atmosphere." },
+      { title: "First Eukaryotes",               era: "Proterozoic", color: "#10b981", sec: dateToSec(7, 16, 0, 0, 0),      age: "~2.1 Ga",   cal: "Jul 16",              minSpan: Infinity, desc: "Complex cells with nuclei and organelles appear, paving the way for all multicellular life." },
       { title: "Cambrian Explosion",             era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 18, 0, 0, 0),     age: "~538 Ma",   cal: "Nov 18",              minSpan: Infinity, desc: "Rapid evolutionary diversification produces most major animal phyla with shells and skeletons." },
-      { title: "First Vertebrates / Fish",       era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 24, 0, 0, 0),     age: "~485 Ma",   cal: "Nov 24",              minSpan: 120 * 86400, desc: "Early jawless fish evolve in Paleozoic seas, establishing the vertebrate lineage." },
-      { title: "First Land Plants",              era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 28, 0, 0, 0),     age: "~440 Ma",   cal: "Nov 28",              minSpan: 120 * 86400, desc: "Primitive plants colonize terrestrial habitats, creating early soils and habitats." },
+      { title: "First Vertebrates / Fish",       era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 23, 0, 0, 0),     age: "~485 Ma",   cal: "Nov 23",              minSpan: 120 * 86400, desc: "Early jawless fish evolve in Paleozoic seas, establishing the vertebrate lineage." },
+      { title: "First Land Plants",              era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 26, 0, 0, 0),     age: "~440 Ma",   cal: "Nov 26",              minSpan: 120 * 86400, desc: "Primitive plants colonize terrestrial habitats, creating early soils and habitats." },
       { title: "First Forests & Amphibians",     era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(12, 1, 0, 0, 0),      age: "~385 Ma",   cal: "Dec 1",               minSpan: 90 * 86400, desc: "Woody trees form the first forests while tetrapods transition from water onto land." },
       { title: "First Reptiles",                 era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(12, 6, 0, 0, 0),      age: "~320 Ma",   cal: "Dec 6",               minSpan: 60 * 86400, desc: "Amniote eggs allow reptiles to reproduce and thrive far from aquatic environments." },
       { title: "Permian-Triassic Extinction",    era: "Mesozoic",    color: "#a78bfa", sec: dateToSec(12, 11, 0, 0, 0),     age: "~252 Ma",   cal: "Dec 11",              minSpan: 60 * 86400, desc: "The largest mass extinction in Earth's history eliminates roughly 90% of marine species." },
       { title: "First Dinosaurs & Early Mammals",era: "Mesozoic",    color: "#a78bfa", sec: dateToSec(12, 13, 0, 0, 0),     age: "~230 Ma",   cal: "Dec 13",              minSpan: 60 * 86400, desc: "Dinosaurs begin their dominance alongside small, mostly nocturnal early mammals." },
-      { title: "First Flowering Plants",         era: "Mesozoic",    color: "#a78bfa", sec: dateToSec(12, 19, 0, 0, 0),     age: "~130 Ma",   cal: "Dec 19",              minSpan: 45 * 86400, desc: "Angiosperms evolve and co-diversify rapidly alongside pollinating insects." },
+      { title: "First Flowering Plants",         era: "Mesozoic",    color: "#a78bfa", sec: dateToSec(12, 21, 0, 0, 0),     age: "~130 Ma",   cal: "Dec 21",              minSpan: 45 * 86400, desc: "Angiosperms evolve and co-diversify rapidly alongside pollinating insects." },
       { title: "Chicxulub Impact (K-Pg)",        era: "Cenozoic",    color: "#ec4899", sec: dateToSec(12, 26, 17, 0, 0),    age: "~66 Ma",    cal: "Dec 26, ~5:00 PM",    minSpan: Infinity, desc: "An asteroid impact triggers the extinction of non-avian dinosaurs, enabling the rise of mammals." },
       { title: "Genus Homo Emerges",             era: "Cenozoic",    color: "#ec4899", sec: dateToSec(12, 31, 18, 36, 0),   age: "~2.8 Ma",   cal: "Dec 31, 6:36 PM",     minSpan: 5 * 86400, desc: "Early human ancestors appear in Africa, marking the origin of stone-tool-making hominins." },
       { title: "Homo sapiens Emerge",            era: "Cenozoic",    color: "#ec4899", sec: dateToSec(12, 31, 23, 25, 0),   age: "~300 ka",   cal: "Dec 31, 11:25 PM",    minSpan: 86400, desc: "Anatomically modern humans evolve just 35 minutes before midnight on December 31." },
@@ -529,6 +529,7 @@
     }
 
     function formatTick(sec, mode) {
+      if (sec >= TOTAL_SECONDS) return "Midnight";
       if (mode === "day") {
         let rem = Math.floor(sec / 86400);
         let m = 0;
@@ -607,6 +608,7 @@
           ctx.strokeStyle = cssVar("--border-strong");
           ctx.beginPath(); ctx.moveTo(x, axisY); ctx.lineTo(x, axisY + 6); ctx.stroke();
           ctx.fillStyle = cssVar("--text-muted");
+          ctx.textAlign = x < 30 ? "left" : x > w - 30 ? "right" : "center";
           ctx.fillText(formatTick(t, tickSpec.mode), x, axisY + 19);
         }
       }
@@ -668,17 +670,53 @@
         }
       });
 
-      const lanes = [44, 78, 112, 146, 180, 214];
-      const laneLastX = new Array(lanes.length).fill(-999);
+      // Give each label a lane and side where it hits no other label or stem.
+      // Pins near the right edge are placed left to right, the rest right to left, so
+      // labels stack without stems crossing them. With no free spot, only the pin shows.
+      const lanes = [];
+      for (let up = 44; axisY - up >= topY + 56 && lanes.length < 10; up += 28) lanes.push(up);
+      if (!lanes.length) lanes.push(Math.max(16, axisY - topY - 56));
+      let placed = [];
+      const isActive = (v) => v.idx === selectedIdx || v.idx === hoveredIdx;
+      const collides = (v, lane, x1, x2) => placed.some((q) =>
+        (q.label && q.lane === lane && x1 < q.x2 + 8 && x2 > q.x1 - 8) ||
+        (q.label && q.lane < lane && v.x > q.x1 - 4 && v.x < q.x2 + 4) ||
+        (q.lane >= lane && q.x > x1 - 8 && q.x < x2 + 8)
+      );
+      visible.forEach((v) => {
+        ctx.font = `${isActive(v) ? "700" : "500"} 11px "Inter", sans-serif`;
+        v.tw = ctx.measureText(v.ms.title).width;
+        v.edge = v.x + 9 + v.tw > w - 2;
+      });
+      const layout = (order, edgeBase) => {
+        placed = [];
+        order.forEach((v) => {
+          v.label = false;
+          for (const left of [v.edge, !v.edge]) {
+            for (let lane = v.edge ? edgeBase : 0; lane < lanes.length && !v.label; lane++) {
+              const x1 = left ? v.x - 9 - v.tw : v.x + 9;
+              const x2 = x1 + v.tw;
+              if (x1 < 2 || x2 > w - 2 || collides(v, lane, x1, x2)) continue;
+              Object.assign(v, { label: true, lane, x1, x2 });
+            }
+          }
+          if (!v.label) v.lane = 0;
+          placed.push(v);
+        });
+        return placed.filter((v) => v.label).length;
+      };
+      const order = [...visible].sort((p, q) => q.edge - p.edge || (p.edge ? p.x - q.x : q.x - p.x));
+      // Raise the right-edge group only as far as needed to fit the most labels
+      const counts = [0, 1, 2].map((base) => layout(order, base));
+      layout(order, counts.indexOf(Math.max(...counts)));
+      if (order.some((v) => isActive(v) && !v.label)) {
+        layout([...order].sort((p, q) => isActive(q) - isActive(p)), 0);
+      }
 
-      visible.forEach(({ ms, idx, x }) => {
-        const active = idx === selectedIdx || idx === hoveredIdx;
-        let lane = 0;
-        for (let i = 0; i < lanes.length; i++) {
-          if (x - laneLastX[i] > 105) { lane = i; break; }
-        }
-        const pinY = Math.max(topY + 34, axisY - lanes[lane]);
-        laneLastX[lane] = x;
+      [...placed].sort((p, q) => isActive(p) - isActive(q)).forEach((v) => {
+        const { ms, x } = v;
+        const active = isActive(v);
+        const pinY = axisY - (v.label ? lanes[v.lane] : Math.min(20, lanes[0]));
 
         ctx.strokeStyle = active ? cssVar("--accent-cyan") : hexToRgba(ms.color, 0.72);
         ctx.lineWidth = active ? 2 : 1.25;
@@ -691,12 +729,12 @@
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }
+        if (!v.label) return;
 
         ctx.font = `${active ? "700" : "500"} 11px "Inter", sans-serif`;
         ctx.fillStyle = active ? cssVar("--text-primary") : cssVar("--text-secondary");
-        const alignRight = x > w - 140;
-        ctx.textAlign = alignRight ? "right" : "left";
-        ctx.fillText(ms.title, x + (alignRight ? -9 : 9), pinY + 4);
+        ctx.textAlign = "left";
+        ctx.fillText(ms.title, v.x1, pinY + 4);
       });
 
       // 6. Cursor crosshair
@@ -894,32 +932,87 @@
       }
     });
 
+    function measureTap(sec) {
+      if (measureA !== null && measureB === null) {
+        measureB = sec;
+        const diffSec = Math.abs(measureB - measureA);
+        measureText.textContent = `Δ = ${formatDurationSec(diffSec)} (${formatYears(diffSec * YEARS_PER_SECOND)})`;
+      } else {
+        measureA = sec;
+        measureB = null;
+        measureText.textContent = "Click point B to measure";
+      }
+      render();
+    }
+
     window.addEventListener("mouseup", (e) => {
-      if (dragging && !didDrag) {
+      if (dragging && !didDrag && e.target === canvas) {
         const r = stage.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        if (measureMode && e.target === canvas) {
-          const sec = xToSec(x, r.width);
-          if (measureA === null) {
-            measureA = sec;
-            measureText.textContent = "Click point B to measure";
-          } else if (measureB === null) {
-            measureB = sec;
-            const diffSec = Math.abs(measureB - measureA);
-            const diffYrs = diffSec * YEARS_PER_SECOND;
-            measureText.textContent = `Δ = ${formatDurationSec(diffSec)} (${formatYears(diffYrs)})`;
-          } else {
-            measureA = sec;
-            measureB = null;
-            measureText.textContent = "Click point B to measure";
-          }
-          render();
-        } else if (hoveredIdx !== -1 && e.target === canvas) {
-          openInspector(hoveredIdx);
-        }
+        if (measureMode) measureTap(xToSec(e.clientX - r.left, r.width));
+        else if (hoveredIdx !== -1) openInspector(hoveredIdx);
       }
       dragging = false;
     });
+
+    // Touch: one finger pans, two fingers pinch-zoom, a tap selects or measures
+    let touch = null;
+    function beginTouch(e) {
+      const r = stage.getBoundingClientRect();
+      const xs = [...e.targetTouches].slice(0, 2).map((t) => t.clientX - r.left);
+      if (!xs.length) { touch = null; return; }
+      const mid = xs.length > 1 ? (xs[0] + xs[1]) / 2 : xs[0];
+      const p = e.targetTouches[0];
+      touch = {
+        n: xs.length, x: xs[0], cx: p.clientX, cy: p.clientY,
+        dist: xs.length > 1 ? Math.max(20, Math.abs(xs[0] - xs[1])) : 0,
+        span: viewEnd - viewStart, anchor: xToSec(mid, r.width),
+        moved: xs.length > 1 || (touch !== null && touch.moved)
+      };
+    }
+    canvas.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      animTarget = null;
+      mouseX = null;
+      hoveredIdx = -1;
+      tooltip.style.opacity = "0";
+      beginTouch(e);
+    }, { passive: false });
+    canvas.addEventListener("touchmove", (e) => {
+      e.preventDefault();
+      if (!touch) return;
+      const r = stage.getBoundingClientRect();
+      const xs = [...e.targetTouches].slice(0, 2).map((t) => t.clientX - r.left);
+      const p = e.targetTouches[0];
+      if (Math.hypot(p.clientX - touch.cx, p.clientY - touch.cy) > 8) touch.moved = true;
+      if (!touch.moved) return;
+      let mid = xs[0];
+      let span = touch.span;
+      if (touch.n > 1 && xs.length > 1) {
+        mid = (xs[0] + xs[1]) / 2;
+        span = Math.max(5, Math.min(TOTAL_SECONDS, touch.span * touch.dist / Math.max(20, Math.abs(xs[0] - xs[1]))));
+      }
+      const start = touch.anchor - (mid / r.width) * span;
+      [viewStart, viewEnd] = clampViewport(start, start + span);
+      render();
+    }, { passive: false });
+    canvas.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      if (touch && !touch.moved && e.targetTouches.length === 0) {
+        const w = stage.clientWidth;
+        if (measureMode) measureTap(xToSec(touch.x, w));
+        else {
+          let closest = -1;
+          let minD = 24;
+          MILESTONES.forEach((ms, i) => {
+            const d = Math.abs(secToX(ms.sec, w) - touch.x);
+            if (d < minD) { minD = d; closest = i; }
+          });
+          if (closest !== -1) openInspector(closest);
+        }
+      }
+      beginTouch(e);
+    }, { passive: false });
+    canvas.addEventListener("touchcancel", () => { touch = null; });
 
     // Minimap scrub/drag
     let miniDrag = false;
@@ -935,6 +1028,12 @@
     minimap.addEventListener("mousedown", (e) => { animTarget = null; miniDrag = true; scrubMinimap(e.clientX); });
     window.addEventListener("mousemove", (e) => { if (miniDrag) scrubMinimap(e.clientX); });
     window.addEventListener("mouseup", () => { miniDrag = false; });
+
+    ["touchstart", "touchmove"].forEach((type) => minimap.addEventListener(type, (e) => {
+      e.preventDefault();
+      animTarget = null;
+      scrubMinimap(e.targetTouches[0].clientX);
+    }, { passive: false }));
 
     // Keyboard shortcuts
     window.addEventListener("keydown", (e) => {

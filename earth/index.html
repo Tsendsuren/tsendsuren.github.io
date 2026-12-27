@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EARTH // 1-YEAR COSMIC SCALE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #05070c;
+      --bg-panel: #0b0f19;
+      --bg-elevated: #111827;
+      --bg-glass: rgba(11, 15, 25, 0.86);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(34, 211, 238, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-violet: #a78bfa;
+      --grid-line: rgba(148, 163, 184, 0.06);
+      --grid-major: rgba(148, 163, 184, 0.16);
+      --cursor-line: rgba(34, 211, 238, 0.8);
+      --shadow-hud: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    html.light {
+      --bg-base: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-violet: #7c3aed;
+      --grid-line: rgba(15, 23, 42, 0.05);
+      --grid-major: rgba(15, 23, 42, 0.14);
+      --cursor-line: rgba(2, 132, 199, 0.85);
+      --shadow-hud: 0 10px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mono-hud { font-family: "JetBrains Mono", monospace; }
+
+    /* Subtle Cyber HUD Grid Overlay */
+    .hud-surface {
+      background-color: var(--bg-panel);
+      border-color: var(--border-subtle);
+      box-shadow: var(--shadow-hud);
+    }
+
+    .hud-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .hud-btn.active {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .hud-btn.measure-active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    /* Slide-over Inspector Drawer */
+    .inspector-drawer {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-hud);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .inspector-drawer.closed {
+      transform: translateX(115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Floating Hover Tooltip */
+    .hud-tooltip {
+      background: var(--bg-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-hud);
+      pointer-events: none;
+      transition: opacity 0.1s ease;
+    }
+
+    /* Custom Scrollbar for preset bar on small screens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #timelineCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    #minimapCanvas {
+      display: block;
+      width: 100%;
+      height: 46px;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. TOP HUD BAR -->
+  <header class="hud-surface border-b px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="pulse-dot shrink-0"></div>
+      <div class="min-w-0">
+        <div class="font-mono-hud text-xs sm:text-sm font-bold tracking-wider truncate" style="color: var(--text-primary);">
+          EARTH // 1-YEAR COSMIC SCALE
+        </div>
+        <div class="font-mono-hud text-[10px] tracking-widest uppercase truncate" style="color: var(--text-muted);">
+          4.54 Ga = 365 DAYS = 31,536,000 s · 1s ≈ 143.96 YRS
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Readouts Strip -->
+    <div class="flex flex-wrap items-center gap-2 sm:gap-4 font-mono-hud text-[11px]">
+      <div class="px-2.5 py-1 rounded-md border" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
+        <span style="color: var(--text-muted);">SPAN: </span>
+        <span id="hudSpan" class="font-semibold" style="color: var(--accent-cyan);">365.0 days</span>
+      </div>
+      <div class="px-2.5 py-1 rounded-md border hidden md:block" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
+        <span style="color: var(--text-muted);">CURSOR: </span>
+        <span id="hudCursorTime" class="font-semibold" style="color: var(--text-primary);">Hover canvas</span>
+      </div>
+      <div class="px-2.5 py-1 rounded-md border hidden sm:block" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
+        <span style="color: var(--text-muted);">AGE: </span>
+        <span id="hudCursorAge" class="font-semibold" style="color: var(--accent-emerald);">—</span>
+      </div>
+    </div>
+
+    <!-- Right Action Controls -->
+    <div class="flex items-center gap-1.5">
+      <button id="measureBtn" class="hud-btn" title="Compare / Measure two points (click two points on timeline)">
+        ⇄ Measure
+      </button>
+      <button id="zoomOutBtn" class="hud-btn" title="Zoom Out (-)">−</button>
+      <button id="zoomInBtn" class="hud-btn" title="Zoom In (+)">+</button>
+      <button id="themeBtn" class="hud-btn" title="Toggle Dark/Light Theme">
+        <span id="themeIcon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. QUICK-JUMP NAVIGATION BAR -->
+  <nav class="hud-surface border-b px-3 py-2 flex items-center justify-between gap-2 z-20 shrink-0 overflow-x-auto no-scrollbar" aria-label="Quick-Jump Presets">
+    <div class="flex items-center gap-1.5" id="presetBar">
+      <button class="hud-btn active" data-preset="full">Full Year</button>
+      <button class="hud-btn" data-preset="lifeOxygen">Life &amp; Oxygen</button>
+      <button class="hud-btn" data-preset="complexLife">Complex Life (Nov–Dec)</button>
+      <button class="hud-btn" data-preset="december">December</button>
+      <button class="hud-btn" data-preset="dec31">Dec 31</button>
+      <button class="hud-btn" data-preset="finalHour">Final Hour</button>
+      <button class="hud-btn" data-preset="finalMinute">Final Minute (40s Mark)</button>
+    </div>
+
+    <!-- Active Measurement Banner (hidden unless measuring) -->
+    <div id="measureBanner" class="hidden items-center gap-2 font-mono-hud text-[10px] px-2.5 py-1 rounded border shrink-0" style="background: rgba(245, 158, 11, 0.12); border-color: var(--accent-amber); color: var(--accent-amber);">
+      <span id="measureText">Click point A on timeline</span>
+      <button id="clearMeasureBtn" class="underline cursor-pointer font-bold">Clear</button>
+    </div>
+
+    <div class="hidden xl:flex items-center gap-3 font-mono-hud text-[10px] shrink-0" style="color: var(--text-muted);">
+      <span>[←/→] Pan</span>
+      <span>[+/-] Zoom</span>
+      <span>[R] Reset</span>
+      <span>[Esc] Close</span>
+    </div>
+  </nav>
+
+  <!-- 3. MAIN INTERACTIVE CANVAS WORKSPACE -->
+  <main class="relative flex-1 min-h-0 w-full overflow-hidden" id="stageContainer">
+    <canvas id="timelineCanvas" class="cursor-grab active:cursor-grabbing"></canvas>
+
+    <!-- Floating Hover Tooltip -->
+    <div id="hoverTooltip" class="hud-tooltip absolute rounded-lg px-3 py-2 max-w-[260px] opacity-0 z-20" style="transform: translate(-50%, -115%);">
+      <div id="ttCal" class="font-mono-hud text-[10px] font-semibold" style="color: var(--accent-cyan);"></div>
+      <div id="ttTitle" class="text-xs font-bold mt-0.5" style="color: var(--text-primary);"></div>
+      <div id="ttMeta" class="font-mono-hud text-[10px] mt-0.5" style="color: var(--text-secondary);"></div>
+    </div>
+
+    <!-- 4. FLOATING / SLIDE-OVER INSPECTOR DRAWER -->
+    <aside id="inspectorDrawer" class="inspector-drawer closed absolute top-3 right-3 w-[calc(100%-1.5rem)] max-w-[340px] rounded-xl p-4 z-30 flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="insEraBadge" class="inline-block font-mono-hud text-[10px] uppercase tracking-wider px-2 py-0.5 rounded font-semibold" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">Cenozoic</span>
+          <h2 id="insTitle" class="text-base font-bold mt-1.5 leading-snug" style="color: var(--text-primary);">Recorded Human History</h2>
+        </div>
+        <button id="closeInspectorBtn" class="hud-btn !px-2 !py-1" title="Close (Esc)">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 font-mono-hud">
+        <div class="p-2 rounded-lg border" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
+          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Calendar Time</div>
+          <div id="insCal" class="text-[11px] font-semibold mt-0.5" style="color: var(--text-primary);">Dec 31, 11:59:20 PM</div>
+        </div>
+        <div class="p-2 rounded-lg border" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
+          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Years Ago</div>
+          <div id="insAge" class="text-[11px] font-semibold mt-0.5" style="color: var(--accent-emerald);">~5.8 ka</div>
+        </div>
+        <div class="p-2 rounded-lg border col-span-2" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
+          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Time Before Midnight (Dec 31, 12:00 AM)</div>
+          <div id="insBeforeMidnight" class="text-[11px] font-semibold mt-0.5" style="color: var(--accent-amber);">40.0 seconds</div>
+        </div>
+      </div>
+
+      <p id="insDesc" class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+        Description text.
+      </p>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+        <div class="flex items-center gap-1.5">
+          <button id="prevMsBtn" class="hud-btn" title="Previous Milestone">← Prev</button>
+          <button id="nextMsBtn" class="hud-btn" title="Next Milestone">Next →</button>
+        </div>
+        <button id="zoomToMsBtn" class="hud-btn active">Zoom to Event</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 5. BOTTOM MINIMAP / SCRUBBER BAR -->
+  <footer class="hud-surface border-t px-3 py-2 z-20 shrink-0 flex flex-col gap-1.5">
+    <div class="flex items-center justify-between font-mono-hud text-[10px]" style="color: var(--text-muted);">
+      <div class="flex items-center gap-3 overflow-x-auto no-scrollbar" id="eraLegendMini"></div>
+      <div class="shrink-0 ml-2 flex items-center gap-2">
+        <span id="zoomFactorBadge" style="color: var(--accent-cyan);">1.0×</span>
+        <span class="hidden sm:inline">DRAG OR CLICK MINIMAP TO SCRUB</span>
+      </div>
+    </div>
+    <div class="rounded-md overflow-hidden border" style="border-color: var(--border-subtle); background: var(--bg-elevated);">
+      <canvas id="minimapCanvas"></canvas>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTS & LINEAR COSMIC CALENDAR MATH
+       4.54 billion years = 365 days = 31,536,000 seconds (~143.9625 yrs/sec)
+       ========================================================================== */
+    const TOTAL_SECONDS = 365 * 24 * 60 * 60; // 31,536,000
+    const EARTH_AGE_YEARS = 4_540_000_000;
+    const YEARS_PER_SECOND = EARTH_AGE_YEARS / TOTAL_SECONDS;
+    const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function dateToSec(month, day, hour = 0, min = 0, sec = 0) {
+      let days = 0;
+      for (let m = 0; m < month - 1; m++) days += MONTH_DAYS[m];
+      days += (day - 1);
+      return days * 86400 + hour * 3600 + min * 60 + sec;
+    }
+
+    function yearsAgoToSec(ya) {
+      return Math.max(0, Math.min(TOTAL_SECONDS, TOTAL_SECONDS - ya / YEARS_PER_SECOND));
+    }
+
+    function secToYearsAgo(sec) {
+      return Math.max(0, (TOTAL_SECONDS - sec) * YEARS_PER_SECOND);
+    }
+
+    function formatYears(ya) {
+      if (ya >= 1e9) return `${(ya / 1e9).toFixed(2)} Ga`;
+      if (ya >= 1e6) return `${(ya / 1e6).toFixed(ya >= 1e7 ? 1 : 2)} Ma`;
+      if (ya >= 1e3) return `${(ya / 1e3).toFixed(ya >= 1e4 ? 1 : 2)} ka`;
+      return `${Math.round(ya)} yrs`;
+    }
+
+    function formatDurationSec(s) {
+      if (s >= 86400 * 2) return `${(s / 86400).toFixed(1)} days`;
+      if (s >= 3600 * 2) return `${(s / 3600).toFixed(1)} hours`;
+      if (s >= 120) return `${(s / 60).toFixed(1)} min`;
+      return `${s.toFixed(1)} sec`;
+    }
+
+    function formatBeforeMidnight(sec) {
+      const rem = Math.max(0, TOTAL_SECONDS - sec);
+      if (rem < 60) return `${rem.toFixed(1)} seconds`;
+      if (rem < 3600) {
+        const m = Math.floor(rem / 60);
+        const s = Math.floor(rem % 60);
+        return `${m}m ${s}s`;
+      }
+      if (rem < 86400) {
+        const h = Math.floor(rem / 3600);
+        const m = Math.floor((rem % 3600) / 60);
+        return `${h}h ${m}m`;
+      }
+      const d = rem / 86400;
+      return `${d.toFixed(2)} days`;
+    }
+
+    function formatCalendar(totalSec, includeDecimals = false) {
+      const sc = Math.max(0, Math.min(TOTAL_SECONDS, totalSec));
+      if (sc >= TOTAL_SECONDS) return "Dec 31, 12:00:00 AM (Now)";
+      let dayRem = Math.floor(sc / 86400);
+      let mIdx = 0;
+      while (mIdx < 11 && dayRem >= MONTH_DAYS[mIdx]) {
+        dayRem -= MONTH_DAYS[mIdx];
+        mIdx++;
+      }
+      const day = dayRem + 1;
+      const sod = sc % 86400;
+      const h24 = Math.floor(sod / 3600);
+      const m = Math.floor((sod % 3600) / 60);
+      const sFull = sod % 60;
+      const s = Math.floor(sFull);
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      const pad = (n) => String(n).padStart(2, "0");
+      if (includeDecimals) {
+        return `${MONTH_NAMES[mIdx]} ${day}, ${h12}:${pad(m)}:${sFull.toFixed(1).padStart(4, "0")} ${ampm}`;
+      }
+      return `${MONTH_NAMES[mIdx]} ${day}, ${h12}:${pad(m)}:${pad(s)} ${ampm}`;
+    }
+
+    /* ==========================================================================
+       2. GEOLOGICAL ERAS & REQUIRED MILESTONES
+       ========================================================================== */
+    const ERAS = [
+      { name: "Hadean",      startSec: yearsAgoToSec(4.54e9), endSec: yearsAgoToSec(4.0e9), color: "#f43f5e" },
+      { name: "Archean",     startSec: yearsAgoToSec(4.0e9),  endSec: yearsAgoToSec(2.5e9), color: "#f59e0b" },
+      { name: "Proterozoic", startSec: yearsAgoToSec(2.5e9),  endSec: yearsAgoToSec(538e6), color: "#10b981" },
+      { name: "Paleozoic",   startSec: yearsAgoToSec(538e6),  endSec: yearsAgoToSec(252e6), color: "#22d3ee" },
+      { name: "Mesozoic",    startSec: yearsAgoToSec(252e6),  endSec: yearsAgoToSec(66e6),  color: "#a78bfa" },
+      { name: "Cenozoic",    startSec: yearsAgoToSec(66e6),   endSec: TOTAL_SECONDS,        color: "#ec4899" }
+    ];
+
+    const RECORDED_HISTORY_SEC = dateToSec(12, 31, 23, 59, 20); // 40 seconds before midnight
+
+    const MILESTONES = [
+      { title: "Earth Forms",                    era: "Hadean",      color: "#f43f5e", sec: dateToSec(1, 1, 0, 0, 0),       age: "~4.54 Ga",  cal: "Jan 1, 12:00:00 AM",  minSpan: Infinity, desc: "Accretion of dust and planetesimals around the young Sun forms proto-Earth, starting the 1-year cosmic clock." },
+      { title: "Earliest Life",                  era: "Archean",     color: "#f59e0b", sec: dateToSec(2, 25, 0, 0, 0),      age: "~3.85 Ga",  cal: "Feb 25",              minSpan: Infinity, desc: "Simple single-celled prokaryotic organisms emerge in Earth's primordial oceans." },
+      { title: "Great Oxidation Event",          era: "Proterozoic", color: "#10b981", sec: dateToSec(6, 20, 0, 0, 0),      age: "~2.45 Ga",  cal: "Jun 20",              minSpan: Infinity, desc: "Photosynthetic cyanobacteria release vast amounts of free oxygen, reshaping Earth's atmosphere." },
+      { title: "First Eukaryotes",               era: "Proterozoic", color: "#10b981", sec: dateToSec(7, 10, 0, 0, 0),      age: "~2.1 Ga",   cal: "Jul 10",              minSpan: Infinity, desc: "Complex cells with nuclei and organelles appear, paving the way for all multicellular life." },
+      { title: "Cambrian Explosion",             era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 18, 0, 0, 0),     age: "~538 Ma",   cal: "Nov 18",              minSpan: Infinity, desc: "Rapid evolutionary diversification produces most major animal phyla with shells and skeletons." },
+      { title: "First Vertebrates / Fish",       era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 24, 0, 0, 0),     age: "~485 Ma",   cal: "Nov 24",              minSpan: 120 * 86400, desc: "Early jawless fish evolve in Paleozoic seas, establishing the vertebrate lineage." },
+      { title: "First Land Plants",              era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(11, 28, 0, 0, 0),     age: "~440 Ma",   cal: "Nov 28",              minSpan: 120 * 86400, desc: "Primitive plants colonize terrestrial habitats, creating early soils and habitats." },
+      { title: "First Forests & Amphibians",     era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(12, 1, 0, 0, 0),      age: "~385 Ma",   cal: "Dec 1",               minSpan: 90 * 86400, desc: "Woody trees form the first forests while tetrapods transition from water onto land." },
+      { title: "First Reptiles",                 era: "Paleozoic",   color: "#22d3ee", sec: dateToSec(12, 6, 0, 0, 0),      age: "~320 Ma",   cal: "Dec 6",               minSpan: 60 * 86400, desc: "Amniote eggs allow reptiles to reproduce and thrive far from aquatic environments." },
+      { title: "Permian-Triassic Extinction",    era: "Mesozoic",    color: "#a78bfa", sec: dateToSec(12, 11, 0, 0, 0),     age: "~252 Ma",   cal: "Dec 11",              minSpan: 60 * 86400, desc: "The largest mass extinction in Earth's history eliminates roughly 90% of marine species." },
+      { title: "First Dinosaurs & Early Mammals",era: "Mesozoic",    color: "#a78bfa", sec: dateToSec(12, 13, 0, 0, 0),     age: "~230 Ma",   cal: "Dec 13",              minSpan: 60 * 86400, desc: "Dinosaurs begin their dominance alongside small, mostly nocturnal early mammals." },
+      { title: "First Flowering Plants",         era: "Mesozoic",    color: "#a78bfa", sec: dateToSec(12, 19, 0, 0, 0),     age: "~130 Ma",   cal: "Dec 19",              minSpan: 45 * 86400, desc: "Angiosperms evolve and co-diversify rapidly alongside pollinating insects." },
+      { title: "Chicxulub Impact (K-Pg)",        era: "Cenozoic",    color: "#ec4899", sec: dateToSec(12, 26, 17, 0, 0),    age: "~66 Ma",    cal: "Dec 26, ~5:00 PM",    minSpan: Infinity, desc: "An asteroid impact triggers the extinction of non-avian dinosaurs, enabling the rise of mammals." },
+      { title: "Genus Homo Emerges",             era: "Cenozoic",    color: "#ec4899", sec: dateToSec(12, 31, 18, 36, 0),   age: "~2.8 Ma",   cal: "Dec 31, 6:36 PM",     minSpan: 5 * 86400, desc: "Early human ancestors appear in Africa, marking the origin of stone-tool-making hominins." },
+      { title: "Homo sapiens Emerge",            era: "Cenozoic",    color: "#ec4899", sec: dateToSec(12, 31, 23, 25, 0),   age: "~300 ka",   cal: "Dec 31, 11:25 PM",    minSpan: 86400, desc: "Anatomically modern humans evolve just 35 minutes before midnight on December 31." },
+      { title: "Agriculture Begins",             era: "Cenozoic",    color: "#f59e0b", sec: dateToSec(12, 31, 23, 58, 40),  age: "~11.5 ka",  cal: "Dec 31, 11:58:40 PM", minSpan: 7200, desc: "The Neolithic Revolution shifts human societies from foraging to farming and permanent settlements." },
+      { title: "Recorded Human History",         era: "Cenozoic",    color: "#22d3ee", sec: RECORDED_HISTORY_SEC,             age: "~5.8 ka",   cal: "Dec 31, 11:59:20 PM", minSpan: Infinity, desc: "Writing and early civilizations begin right around 40 seconds before midnight on December 31!" },
+      { title: "Industrial Revolution",          era: "Cenozoic",    color: "#f59e0b", sec: dateToSec(12, 31, 23, 59, 58.2),age: "~250 yrs",  cal: "Dec 31, 11:59:58.2 PM", minSpan: 300, desc: "Steam power, mechanization, and global industry transform Earth inside the final 2 seconds." },
+      { title: "Modern Digital Era",             era: "Cenozoic",    color: "#10b981", sec: dateToSec(12, 31, 23, 59, 59.4),age: "~80 yrs",   cal: "Dec 31, 11:59:59.4 PM", minSpan: 120, desc: "Post-WWII computing, spaceflight, and the internet unfold inside the final 0.6 seconds." }
+    ];
+
+    const PRESETS = {
+      full:        [0, TOTAL_SECONDS],
+      lifeOxygen:  [0, dateToSec(8, 31, 23, 59, 59)],
+      complexLife: [dateToSec(11, 1, 0, 0, 0), TOTAL_SECONDS],
+      december:    [dateToSec(12, 1, 0, 0, 0), TOTAL_SECONDS],
+      dec31:       [dateToSec(12, 31, 0, 0, 0), TOTAL_SECONDS],
+      finalHour:   [dateToSec(12, 31, 23, 0, 0), TOTAL_SECONDS],
+      finalMinute: [dateToSec(12, 31, 23, 59, 0), TOTAL_SECONDS]
+    };
+
+    /* ==========================================================================
+       3. VIEWPORT STATE & DOM REFS
+       ========================================================================== */
+    let viewStart = 0;
+    let viewEnd = TOTAL_SECONDS;
+    let animTarget = null;
+    let selectedIdx = 16; // Recorded Human History (40s mark)
+    let hoveredIdx = -1;
+    let mouseX = null;
+
+    // Measure tool state
+    let measureMode = false;
+    let measureA = null;
+    let measureB = null;
+
+    const stage = document.getElementById("stageContainer");
+    const canvas = document.getElementById("timelineCanvas");
+    const ctx = canvas.getContext("2d");
+    const minimap = document.getElementById("minimapCanvas");
+    const mctx = minimap.getContext("2d");
+    const tooltip = document.getElementById("hoverTooltip");
+    const drawer = document.getElementById("inspectorDrawer");
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    function hexToRgba(hex, a) {
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    function secToX(sec, w) {
+      return ((sec - viewStart) / (viewEnd - viewStart)) * w;
+    }
+    function xToSec(x, w) {
+      return viewStart + (x / w) * (viewEnd - viewStart);
+    }
+
+    function clampViewport(s, e) {
+      const minSpan = 5; // allow zooming smoothly down to 5 seconds!
+      let span = Math.max(minSpan, Math.min(TOTAL_SECONDS, e - s));
+      let ns = Math.max(0, s);
+      let ne = ns + span;
+      if (ne > TOTAL_SECONDS) {
+        ne = TOTAL_SECONDS;
+        ns = Math.max(0, ne - span);
+      }
+      return [ns, ne];
+    }
+
+    function animateTo(s, e) {
+      const [ns, ne] = clampViewport(s, e);
+      animTarget = { start: ns, end: ne };
+      requestAnimationFrame(stepAnim);
+    }
+
+    function stepAnim() {
+      if (!animTarget) return;
+      const ease = 0.2;
+      viewStart += (animTarget.start - viewStart) * ease;
+      viewEnd += (animTarget.end - viewEnd) * ease;
+      if (Math.abs(animTarget.start - viewStart) < 0.05 && Math.abs(animTarget.end - viewEnd) < 0.05) {
+        viewStart = animTarget.start;
+        viewEnd = animTarget.end;
+        animTarget = null;
+      }
+      render();
+      if (animTarget) requestAnimationFrame(stepAnim);
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const r = stage.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(r.width * dpr));
+      canvas.height = Math.max(1, Math.floor(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const mr = minimap.getBoundingClientRect();
+      minimap.width = Math.max(1, Math.floor(mr.width * dpr));
+      minimap.height = Math.max(1, Math.floor(mr.height * dpr));
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      render();
+    }
+
+    /* ==========================================================================
+       4. SMART TICK GENERATOR & MAIN 60FPS CANVAS RENDER
+       ========================================================================== */
+    function getTickSpec(span) {
+      if (span > 160 * 86400) return { mode: "month" };
+      if (span > 14 * 86400)  return { step: 86400 * 5, mode: "day" };
+      if (span > 2.5 * 86400) return { step: 86400, mode: "day" };
+      if (span > 14 * 3600)   return { step: 3600 * 3, mode: "hour" };
+      if (span > 2.5 * 3600)  return { step: 1800, mode: "hour" };
+      if (span > 25 * 60)     return { step: 300, mode: "min" };
+      if (span > 5 * 60)      return { step: 60, mode: "min" };
+      if (span > 35)          return { step: 10, mode: "sec" };
+      return { step: 1, mode: "sec" };
+    }
+
+    function formatTick(sec, mode) {
+      if (mode === "day") {
+        let rem = Math.floor(sec / 86400);
+        let m = 0;
+        while (m < 11 && rem >= MONTH_DAYS[m]) { rem -= MONTH_DAYS[m]; m++; }
+        return `${MONTH_NAMES[m]} ${rem + 1}`;
+      }
+      const sod = sec % 86400;
+      const h24 = Math.floor(sod / 3600);
+      const m = Math.floor((sod % 3600) / 60);
+      const s = Math.floor(sod % 60);
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      const p = (n) => String(n).padStart(2, "0");
+      if (mode === "hour" || mode === "min") return `${h12}:${p(m)} ${ampm}`;
+      return `${h12}:${p(m)}:${p(s)}`;
+    }
+
+    function render() {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (w <= 0 || h <= 0) return;
+
+      const span = viewEnd - viewStart;
+      const zoom = TOTAL_SECONDS / span;
+
+      document.getElementById("hudSpan").textContent = formatDurationSec(span);
+      document.getElementById("zoomFactorBadge").textContent = zoom >= 1000 ? `${(zoom / 1000).toFixed(1)}k×` : `${zoom.toFixed(zoom >= 10 ? 0 : 1)}×`;
+
+      ctx.clearRect(0, 0, w, h);
+      const axisY = Math.round(h * 0.72);
+      const topY = 20;
+      const isLight = document.documentElement.classList.contains("light");
+
+      // 1. Era background bands
+      ERAS.forEach((era) => {
+        const x1 = Math.max(0, secToX(era.startSec, w));
+        const x2 = Math.min(w, secToX(era.endSec, w));
+        if (x2 <= x1) return;
+        ctx.fillStyle = hexToRgba(era.color, isLight ? 0.1 : 0.08);
+        ctx.fillRect(x1, topY, x2 - x1, axisY - topY);
+        ctx.fillStyle = hexToRgba(era.color, 0.8);
+        ctx.fillRect(x1, topY, x2 - x1, 3);
+        if (x2 - x1 > 60) {
+          ctx.fillStyle = cssVar("--text-secondary");
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.fillText(era.name.toUpperCase(), x1 + (x2 - x1) / 2, topY + 18);
+        }
+      });
+
+      // 2. Grid lines & axis ticks
+      const tickSpec = getTickSpec(span);
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.textAlign = "center";
+      ctx.lineWidth = 1;
+
+      if (tickSpec.mode === "month") {
+        let acc = 0;
+        for (let m = 0; m < 12; m++) {
+          const x = secToX(acc, w);
+          if (x >= 0 && x <= w) {
+            ctx.strokeStyle = cssVar("--grid-major");
+            ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, axisY); ctx.stroke();
+            ctx.fillStyle = cssVar("--text-muted");
+            ctx.fillText(MONTH_NAMES[m].toUpperCase(), x + 16, axisY + 18);
+          }
+          acc += MONTH_DAYS[m] * 86400;
+        }
+      } else {
+        const first = Math.ceil(viewStart / tickSpec.step) * tickSpec.step;
+        for (let t = first; t <= viewEnd; t += tickSpec.step) {
+          const x = secToX(t, w);
+          if (x < 0 || x > w) continue;
+          ctx.strokeStyle = cssVar("--grid-line");
+          ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, axisY); ctx.stroke();
+          ctx.strokeStyle = cssVar("--border-strong");
+          ctx.beginPath(); ctx.moveTo(x, axisY); ctx.lineTo(x, axisY + 6); ctx.stroke();
+          ctx.fillStyle = cssVar("--text-muted");
+          ctx.fillText(formatTick(t, tickSpec.mode), x, axisY + 19);
+        }
+      }
+
+      // Main axis line
+      ctx.strokeStyle = cssVar("--border-strong");
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, axisY); ctx.lineTo(w, axisY); ctx.stroke();
+
+      // 3. Subtle dashed highlight at Dec 31, 11:59:20 PM ("40 seconds left")
+      const rx = secToX(RECORDED_HISTORY_SEC, w);
+      if (rx >= 0 && rx <= w) {
+        ctx.save();
+        ctx.strokeStyle = hexToRgba("#22d3ee", 0.55);
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(rx, topY + 26);
+        ctx.lineTo(rx, axisY);
+        ctx.stroke();
+        ctx.restore();
+
+        if (span < 3600 * 6) {
+          ctx.fillStyle = cssVar("--accent-cyan");
+          ctx.font = '700 10px "JetBrains Mono", monospace';
+          ctx.textAlign = rx > w - 120 ? "right" : "left";
+          ctx.fillText("40 SEC LEFT", rx + (rx > w - 120 ? -6 : 6), topY + 38);
+        }
+      }
+
+      // 4. Measurement highlight band (if active)
+      if (measureA !== null && measureB !== null) {
+        const ax = secToX(measureA, w);
+        const bx = secToX(measureB, w);
+        const lx = Math.min(ax, bx);
+        const rw = Math.abs(bx - ax);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
+        ctx.fillRect(lx, topY, rw, axisY - topY);
+        ctx.strokeStyle = cssVar("--accent-amber");
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(ax, topY); ctx.lineTo(ax, axisY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx, topY); ctx.lineTo(bx, axisY); ctx.stroke();
+      } else if (measureA !== null) {
+        const ax = secToX(measureA, w);
+        ctx.strokeStyle = cssVar("--accent-amber");
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(ax, topY); ctx.lineTo(ax, axisY); ctx.stroke();
+      }
+
+      // 5. Collision-free staggered milestone pins
+      const visible = [];
+      MILESTONES.forEach((ms, idx) => {
+        const x = secToX(ms.sec, w);
+        if (x >= -24 && x <= w + 24) {
+          const always = idx === selectedIdx || idx === hoveredIdx;
+          if (always || span <= ms.minSpan) {
+            visible.push({ ms, idx, x });
+          }
+        }
+      });
+
+      const lanes = [44, 78, 112, 146, 180, 214];
+      const laneLastX = new Array(lanes.length).fill(-999);
+
+      visible.forEach(({ ms, idx, x }) => {
+        const active = idx === selectedIdx || idx === hoveredIdx;
+        let lane = 0;
+        for (let i = 0; i < lanes.length; i++) {
+          if (x - laneLastX[i] > 105) { lane = i; break; }
+        }
+        const pinY = Math.max(topY + 34, axisY - lanes[lane]);
+        laneLastX[lane] = x;
+
+        ctx.strokeStyle = active ? cssVar("--accent-cyan") : hexToRgba(ms.color, 0.72);
+        ctx.lineWidth = active ? 2 : 1.25;
+        ctx.beginPath(); ctx.moveTo(x, axisY); ctx.lineTo(x, pinY); ctx.stroke();
+
+        ctx.fillStyle = active ? cssVar("--accent-cyan") : ms.color;
+        ctx.beginPath(); ctx.arc(x, pinY, active ? 6 : 4.5, 0, Math.PI * 2); ctx.fill();
+        if (active) {
+          ctx.strokeStyle = cssVar("--text-primary");
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        ctx.font = `${active ? "700" : "500"} 11px "Inter", sans-serif`;
+        ctx.fillStyle = active ? cssVar("--text-primary") : cssVar("--text-secondary");
+        const alignRight = x > w - 140;
+        ctx.textAlign = alignRight ? "right" : "left";
+        ctx.fillText(ms.title, x + (alignRight ? -9 : 9), pinY + 4);
+      });
+
+      // 6. Cursor crosshair
+      if (mouseX !== null && mouseX >= 0 && mouseX <= w) {
+        ctx.save();
+        ctx.strokeStyle = cssVar("--cursor-line");
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(mouseX, topY); ctx.lineTo(mouseX, axisY); ctx.stroke();
+        ctx.restore();
+      }
+
+      renderMinimap();
+    }
+
+    function renderMinimap() {
+      const mw = minimap.clientWidth;
+      const mh = minimap.clientHeight;
+      if (mw <= 0 || mh <= 0) return;
+      mctx.clearRect(0, 0, mw, mh);
+
+      ERAS.forEach((era) => {
+        const x1 = (era.startSec / TOTAL_SECONDS) * mw;
+        const x2 = (era.endSec / TOTAL_SECONDS) * mw;
+        mctx.fillStyle = hexToRgba(era.color, 0.36);
+        mctx.fillRect(x1, 0, Math.max(1, x2 - x1), mh);
+      });
+
+      MILESTONES.forEach((ms) => {
+        const x = (ms.sec / TOTAL_SECONDS) * mw;
+        mctx.fillStyle = ms.color;
+        mctx.fillRect(x - 0.5, mh - 12, 1.5, 12);
+      });
+
+      const vx1 = (viewStart / TOTAL_SECONDS) * mw;
+      const vx2 = (viewEnd / TOTAL_SECONDS) * mw;
+      const vw = Math.max(4, vx2 - vx1);
+      mctx.fillStyle = "rgba(34, 211, 238, 0.24)";
+      mctx.fillRect(vx1, 0, vw, mh);
+      mctx.strokeStyle = cssVar("--accent-cyan");
+      mctx.lineWidth = 2;
+      mctx.strokeRect(vx1, 1, vw, mh - 2);
+    }
+
+    /* ==========================================================================
+       5. INSPECTOR DRAWER & CONTROLS
+       ========================================================================== */
+    function openInspector(idx) {
+      selectedIdx = idx;
+      const ms = MILESTONES[idx];
+      document.getElementById("insEraBadge").textContent = ms.era;
+      document.getElementById("insTitle").textContent = ms.title;
+      document.getElementById("insCal").textContent = ms.cal;
+      document.getElementById("insAge").textContent = ms.age;
+      document.getElementById("insBeforeMidnight").textContent = formatBeforeMidnight(ms.sec);
+      document.getElementById("insDesc").textContent = ms.desc;
+      drawer.classList.remove("closed");
+      render();
+    }
+
+    document.getElementById("closeInspectorBtn").addEventListener("click", () => drawer.classList.add("closed"));
+    document.getElementById("prevMsBtn").addEventListener("click", () => openInspector((selectedIdx - 1 + MILESTONES.length) % MILESTONES.length));
+    document.getElementById("nextMsBtn").addEventListener("click", () => openInspector((selectedIdx + 1) % MILESTONES.length));
+    document.getElementById("zoomToMsBtn").addEventListener("click", () => {
+      const ms = MILESTONES[selectedIdx];
+      const rem = Math.max(30, TOTAL_SECONDS - ms.sec);
+      const span = Math.min(TOTAL_SECONDS * 0.4, Math.max(60, rem * 2.5));
+      animateTo(ms.sec - span * 0.5, ms.sec + span * 0.5);
+    });
+
+    // Presets
+    document.querySelectorAll("#presetBar .hud-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#presetBar .hud-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const [s, e] = PRESETS[btn.dataset.preset];
+        animateTo(s, e);
+      });
+    });
+
+    // Zoom Buttons
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      const c = (viewStart + viewEnd) / 2;
+      const ns = (viewEnd - viewStart) * 0.5;
+      animateTo(c - ns / 2, c + ns / 2);
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      const c = (viewStart + viewEnd) / 2;
+      const ns = (viewEnd - viewStart) * 2.0;
+      animateTo(c - ns / 2, c + ns / 2);
+    });
+
+    // Theme Toggle
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const light = document.documentElement.classList.toggle("light");
+      document.getElementById("themeIcon").textContent = light ? "☾" : "☀";
+      render();
+    });
+
+    // Measure Tool
+    const measureBtn = document.getElementById("measureBtn");
+    const measureBanner = document.getElementById("measureBanner");
+    const measureText = document.getElementById("measureText");
+
+    function resetMeasure() {
+      measureA = null;
+      measureB = null;
+      measureText.textContent = "Click point A on timeline";
+      render();
+    }
+
+    measureBtn.addEventListener("click", () => {
+      measureMode = !measureMode;
+      measureBtn.classList.toggle("measure-active", measureMode);
+      measureBanner.classList.toggle("hidden", !measureMode);
+      measureBanner.classList.toggle("flex", measureMode);
+      if (measureMode) resetMeasure();
+      else { measureA = null; measureB = null; render(); }
+    });
+    document.getElementById("clearMeasureBtn").addEventListener("click", resetMeasure);
+
+    /* ==========================================================================
+       6. POINTER, WHEEL, PINCH, MINIMAP & KEYBOARD INTERACTIONS
+       ========================================================================== */
+    let dragging = false;
+    let dragStartX = 0;
+    let dragView = [0, TOTAL_SECONDS];
+    let didDrag = false;
+
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      animTarget = null;
+      const r = stage.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const anchor = xToSec(x, r.width);
+      const factor = e.deltaY < 0 ? 0.78 : 1.28;
+      const newSpan = Math.max(5, Math.min(TOTAL_SECONDS, (viewEnd - viewStart) * factor));
+      const ratio = x / r.width;
+      const [ns, ne] = clampViewport(anchor - ratio * newSpan, anchor + (1 - ratio) * newSpan);
+      viewStart = ns; viewEnd = ne;
+      render();
+    }, { passive: false });
+
+    canvas.addEventListener("mousedown", (e) => {
+      animTarget = null;
+      dragging = true;
+      didDrag = false;
+      dragStartX = e.clientX;
+      dragView = [viewStart, viewEnd];
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      const r = stage.getBoundingClientRect();
+      if (dragging) {
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 4) didDrag = true;
+        const secPerPx = (dragView[1] - dragView[0]) / r.width;
+        const [ns, ne] = clampViewport(dragView[0] - dx * secPerPx, dragView[1] - dx * secPerPx);
+        viewStart = ns; viewEnd = ne;
+        render();
+        return;
+      }
+
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        mouseX = e.clientX - r.left;
+        const sec = xToSec(mouseX, r.width);
+        const span = viewEnd - viewStart;
+        document.getElementById("hudCursorTime").textContent = formatCalendar(sec, span < 300);
+        document.getElementById("hudCursorAge").textContent = formatYears(secToYearsAgo(sec));
+
+        let closest = -1;
+        let minD = 14;
+        MILESTONES.forEach((ms, i) => {
+          const d = Math.abs(secToX(ms.sec, r.width) - mouseX);
+          if (d < minD) { minD = d; closest = i; }
+        });
+        hoveredIdx = closest;
+
+        if (closest !== -1 && !measureMode) {
+          const ms = MILESTONES[closest];
+          document.getElementById("ttCal").textContent = ms.cal;
+          document.getElementById("ttTitle").textContent = ms.title;
+          document.getElementById("ttMeta").textContent = `${ms.age} · ${formatBeforeMidnight(ms.sec)} before midnight`;
+          tooltip.style.left = `${Math.max(120, Math.min(r.width - 120, mouseX))}px`;
+          tooltip.style.top = `${Math.max(60, e.clientY - r.top)}px`;
+          tooltip.style.opacity = "1";
+        } else {
+          tooltip.style.opacity = "0";
+        }
+        render();
+      } else {
+        mouseX = null;
+        hoveredIdx = -1;
+        tooltip.style.opacity = "0";
+      }
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (dragging && !didDrag) {
+        const r = stage.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        if (measureMode && e.target === canvas) {
+          const sec = xToSec(x, r.width);
+          if (measureA === null) {
+            measureA = sec;
+            measureText.textContent = "Click point B to measure";
+          } else if (measureB === null) {
+            measureB = sec;
+            const diffSec = Math.abs(measureB - measureA);
+            const diffYrs = diffSec * YEARS_PER_SECOND;
+            measureText.textContent = `Δ = ${formatDurationSec(diffSec)} (${formatYears(diffYrs)})`;
+          } else {
+            measureA = sec;
+            measureB = null;
+            measureText.textContent = "Click point B to measure";
+          }
+          render();
+        } else if (hoveredIdx !== -1 && e.target === canvas) {
+          openInspector(hoveredIdx);
+        }
+      }
+      dragging = false;
+    });
+
+    // Minimap scrub/drag
+    let miniDrag = false;
+    function scrubMinimap(clientX) {
+      const r = minimap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+      const c = ratio * TOTAL_SECONDS;
+      const span = viewEnd - viewStart;
+      const [ns, ne] = clampViewport(c - span / 2, c + span / 2);
+      viewStart = ns; viewEnd = ne;
+      render();
+    }
+    minimap.addEventListener("mousedown", (e) => { animTarget = null; miniDrag = true; scrubMinimap(e.clientX); });
+    window.addEventListener("mousemove", (e) => { if (miniDrag) scrubMinimap(e.clientX); });
+    window.addEventListener("mouseup", () => { miniDrag = false; });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      const span = viewEnd - viewStart;
+      if (e.key === "ArrowLeft") animateTo(viewStart - span * 0.25, viewEnd - span * 0.25);
+      else if (e.key === "ArrowRight") animateTo(viewStart + span * 0.25, viewEnd + span * 0.25);
+      else if (e.key === "+" || e.key === "=") {
+        const c = (viewStart + viewEnd) / 2;
+        animateTo(c - span * 0.3, c + span * 0.3);
+      } else if (e.key === "-") {
+        const c = (viewStart + viewEnd) / 2;
+        animateTo(c - span * 0.85, c + span * 0.85);
+      } else if (e.key === "r" || e.key === "R") {
+        animateTo(0, TOTAL_SECONDS);
+      } else if (e.key === "Escape") {
+        drawer.classList.add("closed");
+      }
+    });
+
+    // Populate Era Legend in Footer
+    const legendEl = document.getElementById("eraLegendMini");
+    ERAS.forEach((era) => {
+      const btn = document.createElement("button");
+      btn.className = "flex items-center gap-1.5 hover:opacity-100 opacity-80 transition cursor-pointer shrink-0";
+      btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-sm" style="background:${era.color}"></span><span>${era.name}</span>`;
+      btn.addEventListener("click", () => animateTo(era.startSec, era.endSec));
+      legendEl.appendChild(btn);
+    });
+
+    // Init
+    window.addEventListener("resize", resize);
+    resize();
+  </script>
+</body>
+</html>

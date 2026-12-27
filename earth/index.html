@@ -171,10 +171,10 @@
     <div class="flex items-center gap-3 min-w-0">
       <div class="pulse-dot shrink-0"></div>
       <div class="min-w-0">
-        <div class="font-mono-hud text-xs sm:text-sm font-bold tracking-wider truncate" style="color: var(--text-primary);">
+        <div class="font-mono-hud text-xs sm:text-sm font-bold tracking-wider truncate" style="color: var(--text-primary);" data-i18n="title">
           EARTH // 1-YEAR COSMIC SCALE
         </div>
-        <div class="font-mono-hud text-[10px] tracking-widest uppercase truncate" style="color: var(--text-muted);">
+        <div class="font-mono-hud text-[10px] tracking-widest uppercase truncate" style="color: var(--text-muted);" data-i18n="subtitle">
           4.54 Ga = 365 DAYS = 31,536,000 s · 1s ≈ 143.96 YRS
         </div>
       </div>
@@ -183,27 +183,28 @@
     <!-- Live Readouts Strip -->
     <div class="flex flex-wrap items-center gap-2 sm:gap-4 font-mono-hud text-[11px]">
       <div class="px-2.5 py-1 rounded-md border" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
-        <span style="color: var(--text-muted);">SPAN: </span>
+        <span style="color: var(--text-muted);" data-i18n="span">SPAN: </span>
         <span id="hudSpan" class="font-semibold" style="color: var(--accent-cyan);">365.0 days</span>
       </div>
       <div class="px-2.5 py-1 rounded-md border hidden md:block" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
-        <span style="color: var(--text-muted);">CURSOR: </span>
+        <span style="color: var(--text-muted);" data-i18n="cursor">CURSOR: </span>
         <span id="hudCursorTime" class="font-semibold" style="color: var(--text-primary);">Hover canvas</span>
       </div>
       <div class="px-2.5 py-1 rounded-md border hidden sm:block" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
-        <span style="color: var(--text-muted);">AGE: </span>
+        <span style="color: var(--text-muted);" data-i18n="age">AGE: </span>
         <span id="hudCursorAge" class="font-semibold" style="color: var(--accent-emerald);">—</span>
       </div>
     </div>
 
     <!-- Right Action Controls -->
     <div class="flex items-center gap-1.5">
-      <button id="measureBtn" class="hud-btn" title="Compare / Measure two points (click two points on timeline)">
+      <button id="measureBtn" class="hud-btn" data-i18n="measure" data-i18n-title="measureTip" title="Compare / Measure two points (click two points on timeline)">
         ⇄ Measure
       </button>
-      <button id="zoomOutBtn" class="hud-btn" title="Zoom Out (-)">−</button>
-      <button id="zoomInBtn" class="hud-btn" title="Zoom In (+)">+</button>
-      <button id="themeBtn" class="hud-btn" title="Toggle Dark/Light Theme">
+      <button id="zoomOutBtn" class="hud-btn" data-i18n-title="zoomOut" title="Zoom Out (-)">−</button>
+      <button id="zoomInBtn" class="hud-btn" data-i18n-title="zoomIn" title="Zoom In (+)">+</button>
+      <button id="langBtn" class="hud-btn" lang="mn" title="Монгол хэл рүү шилжих">МН</button>
+      <button id="themeBtn" class="hud-btn" data-i18n-title="theme" title="Toggle Dark/Light Theme">
         <span id="themeIcon">☀</span>
       </button>
     </div>
@@ -212,26 +213,26 @@
   <!-- 2. QUICK-JUMP NAVIGATION BAR -->
   <nav class="hud-surface border-b px-3 py-2 flex items-center justify-between gap-2 z-20 shrink-0 overflow-x-auto no-scrollbar" aria-label="Quick-Jump Presets">
     <div class="flex items-center gap-1.5" id="presetBar">
-      <button class="hud-btn active" data-preset="full">Full Year</button>
-      <button class="hud-btn" data-preset="lifeOxygen">Life &amp; Oxygen</button>
-      <button class="hud-btn" data-preset="complexLife">Complex Life (Nov–Dec)</button>
-      <button class="hud-btn" data-preset="december">December</button>
-      <button class="hud-btn" data-preset="dec31">Dec 31</button>
-      <button class="hud-btn" data-preset="finalHour">Final Hour</button>
-      <button class="hud-btn" data-preset="finalMinute">Final Minute (40s Mark)</button>
+      <button class="hud-btn active" data-preset="full" data-i18n="full">Full Year</button>
+      <button class="hud-btn" data-preset="lifeOxygen" data-i18n="lifeOxygen">Life &amp; Oxygen</button>
+      <button class="hud-btn" data-preset="complexLife" data-i18n="complexLife">Complex Life (Nov–Dec)</button>
+      <button class="hud-btn" data-preset="december" data-i18n="december">December</button>
+      <button class="hud-btn" data-preset="dec31" data-i18n="dec31">Dec 31</button>
+      <button class="hud-btn" data-preset="finalHour" data-i18n="finalHour">Final Hour</button>
+      <button class="hud-btn" data-preset="finalMinute" data-i18n="finalMinute">Final Minute (40s Mark)</button>
     </div>
 
     <!-- Active Measurement Banner (hidden unless measuring) -->
     <div id="measureBanner" class="hidden items-center gap-2 font-mono-hud text-[10px] px-2.5 py-1 rounded border shrink-0" style="background: rgba(245, 158, 11, 0.12); border-color: var(--accent-amber); color: var(--accent-amber);">
       <span id="measureText">Click point A on timeline</span>
-      <button id="clearMeasureBtn" class="underline cursor-pointer font-bold">Clear</button>
+      <button id="clearMeasureBtn" class="underline cursor-pointer font-bold" data-i18n="clear">Clear</button>
     </div>
 
     <div class="hidden xl:flex items-center gap-3 font-mono-hud text-[10px] shrink-0" style="color: var(--text-muted);">
-      <span>[←/→] Pan</span>
-      <span>[+/-] Zoom</span>
-      <span>[R] Reset</span>
-      <span>[Esc] Close</span>
+      <span data-i18n="kPan">[←/→] Pan</span>
+      <span data-i18n="kZoom">[+/-] Zoom</span>
+      <span data-i18n="kReset">[R] Reset</span>
+      <span data-i18n="kClose">[Esc] Close</span>
     </div>
   </nav>
 
@@ -253,20 +254,20 @@
           <span id="insEraBadge" class="inline-block font-mono-hud text-[10px] uppercase tracking-wider px-2 py-0.5 rounded font-semibold" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">Cenozoic</span>
           <h2 id="insTitle" class="text-base font-bold mt-1.5 leading-snug" style="color: var(--text-primary);">Recorded Human History</h2>
         </div>
-        <button id="closeInspectorBtn" class="hud-btn !px-2 !py-1" title="Close (Esc)">✕</button>
+        <button id="closeInspectorBtn" class="hud-btn !px-2 !py-1" data-i18n-title="close" title="Close (Esc)">✕</button>
       </div>
 
       <div class="grid grid-cols-2 gap-2 font-mono-hud">
         <div class="p-2 rounded-lg border" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
-          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Calendar Time</div>
+          <div class="text-[9px] uppercase" style="color: var(--text-muted);" data-i18n="calTime">Calendar Time</div>
           <div id="insCal" class="text-[11px] font-semibold mt-0.5" style="color: var(--text-primary);">Dec 31, 11:59:20 PM</div>
         </div>
         <div class="p-2 rounded-lg border" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
-          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Years Ago</div>
+          <div class="text-[9px] uppercase" style="color: var(--text-muted);" data-i18n="yearsAgo">Years Ago</div>
           <div id="insAge" class="text-[11px] font-semibold mt-0.5" style="color: var(--accent-emerald);">~5.8 ka</div>
         </div>
         <div class="p-2 rounded-lg border col-span-2" style="background: var(--bg-elevated); border-color: var(--border-subtle);">
-          <div class="text-[9px] uppercase" style="color: var(--text-muted);">Time Before Midnight (End of Dec 31)</div>
+          <div class="text-[9px] uppercase" style="color: var(--text-muted);" data-i18n="beforeMid">Time Before Midnight (End of Dec 31)</div>
           <div id="insBeforeMidnight" class="text-[11px] font-semibold mt-0.5" style="color: var(--accent-amber);">40.0 seconds</div>
         </div>
       </div>
@@ -277,10 +278,10 @@
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
         <div class="flex items-center gap-1.5">
-          <button id="prevMsBtn" class="hud-btn" title="Previous Milestone">← Prev</button>
-          <button id="nextMsBtn" class="hud-btn" title="Next Milestone">Next →</button>
+          <button id="prevMsBtn" class="hud-btn" data-i18n="prev" data-i18n-title="prevTip" title="Previous Milestone">← Prev</button>
+          <button id="nextMsBtn" class="hud-btn" data-i18n="next" data-i18n-title="nextTip" title="Next Milestone">Next →</button>
         </div>
-        <button id="zoomToMsBtn" class="hud-btn active">Zoom to Event</button>
+        <button id="zoomToMsBtn" class="hud-btn active" data-i18n="zoomTo">Zoom to Event</button>
       </div>
     </aside>
   </main>
@@ -291,7 +292,7 @@
       <div class="flex items-center gap-3 overflow-x-auto no-scrollbar" id="eraLegendMini"></div>
       <div class="shrink-0 ml-2 flex items-center gap-2">
         <span id="zoomFactorBadge" style="color: var(--accent-cyan);">1.0×</span>
-        <span class="hidden sm:inline">DRAG OR CLICK MINIMAP TO SCRUB</span>
+        <span class="hidden sm:inline" data-i18n="scrub">DRAG OR CLICK MINIMAP TO SCRUB</span>
       </div>
     </div>
     <div class="rounded-md overflow-hidden border" style="border-color: var(--border-subtle); background: var(--bg-elevated);">
@@ -300,6 +301,78 @@
   </footer>
 
   <script>
+    /* ==========================================================================
+       0. LANGUAGE (English / Mongolian)
+       ========================================================================== */
+    const UI = {
+      en: {
+        title: "EARTH // 1-YEAR COSMIC SCALE",
+        subtitle: "4.54 Ga = 365 DAYS = 31,536,000 s · 1s ≈ 143.96 YRS",
+        span: "SPAN: ", cursor: "CURSOR: ", age: "AGE: ", hover: "Hover canvas",
+        measure: "⇄ Measure", measureTip: "Compare / Measure two points (click two points on timeline)",
+        zoomOut: "Zoom Out (-)", zoomIn: "Zoom In (+)", theme: "Toggle Dark/Light Theme",
+        full: "Full Year", lifeOxygen: "Life & Oxygen", complexLife: "Complex Life (Nov–Dec)", december: "December",
+        dec31: "Dec 31", finalHour: "Final Hour", finalMinute: "Final Minute (40s Mark)",
+        pointA: "Click point A on timeline", pointB: "Click point B to measure", clear: "Clear",
+        kPan: "[←/→] Pan", kZoom: "[+/-] Zoom", kReset: "[R] Reset", kClose: "[Esc] Close",
+        calTime: "Calendar Time", yearsAgo: "Years Ago", beforeMid: "Time Before Midnight (End of Dec 31)",
+        close: "Close (Esc)", prev: "← Prev", next: "Next →", prevTip: "Previous Milestone", nextTip: "Next Milestone",
+        zoomTo: "Zoom to Event", scrub: "DRAG OR CLICK MINIMAP TO SCRUB",
+        left40: "40 SEC LEFT", midnight: "Midnight", endOfYear: "Dec 31, midnight (Now)"
+      },
+      mn: {
+        title: "ДЭЛХИЙ // НЭГ ЖИЛИЙН САНСРЫН ХУАНЛИ",
+        subtitle: "4.54 тэрбум жил = 365 хоног · 1 сек ≈ 143.96 жил",
+        span: "ХУГАЦАА: ", cursor: "ЗААГЧ: ", age: "НАС: ", hover: "Хулганаа аваачна уу",
+        measure: "⇄ Хэмжих", measureTip: "Хоёр цэгийн хоорондох хугацааг хэмжих (хуанли дээр хоёр цэг дарна)",
+        zoomOut: "Холдуулах (-)", zoomIn: "Ойртуулах (+)", theme: "Бараан/цайвар горим солих",
+        full: "Бүтэн жил", lifeOxygen: "Амьдрал ба хүчилтөрөгч", complexLife: "Нийлмэл амьдрал", december: "12-р сар",
+        dec31: "12-р сарын 31", finalHour: "Сүүлийн цаг", finalMinute: "Сүүлийн минут (40 сек)",
+        pointA: "А цэгийг сонгоно уу", pointB: "Б цэгийг сонгоно уу", clear: "Арилгах",
+        kPan: "[←/→] Гүйлгэх", kZoom: "[+/-] Томруулах", kReset: "[R] Эхлэл", kClose: "[Esc] Хаах",
+        calTime: "Хуанлийн огноо", yearsAgo: "Хэдэн жилийн өмнө", beforeMid: "Шөнө дунд хүртэл (12-р сарын 31-ний төгсгөл)",
+        close: "Хаах (Esc)", prev: "← Өмнөх", next: "Дараах →", prevTip: "Өмнөх үйл явдал", nextTip: "Дараагийн үйл явдал",
+        zoomTo: "Ойртуулж харах", scrub: "ДООРХ ЗУРВАСЫГ ЧИРЖ ЭСВЭЛ ДАРЖ ШИЛЖИНЭ",
+        left40: "40 СЕКУНД ҮЛДЛЭЭ", midnight: "Шөнө дунд", endOfYear: "12-р сарын 31, шөнө дунд (Одоо)"
+      }
+    };
+    const ERA_MN = { Hadean: "Хадей", Archean: "Архей", Proterozoic: "Протерозой", Paleozoic: "Палеозой", Mesozoic: "Мезозой", Cenozoic: "Кайнозой" };
+    // Same order as MILESTONES
+    const MILESTONES_MN = [
+      { title: "Дэлхий үүссэн", cal: "1-р сарын 1, 00:00:00", desc: "Залуу Нарыг тойрсон тоос, жижиг биетүүд нэгдэн анхдагч Дэлхийг бүрдүүлж, нэг жилийн сансрын хуанли эхэлнэ." },
+      { title: "Анхны амьдрал", cal: "2-р сарын 25", desc: "Дэлхийн анхдагч далайд энгийн нэг эст прокариот организмууд үүснэ." },
+      { title: "Хүчилтөрөгчийн их өсөлт", cal: "6-р сарын 18", desc: "Фотосинтез явуулдаг цианобактериуд асар их чөлөөт хүчилтөрөгч ялгаруулж, Дэлхийн агаар мандлыг өөрчилнө." },
+      { title: "Анхны эукариотууд", cal: "7-р сарын 16", desc: "Бөөм, эрхтэнцэр бүхий нийлмэл эсүүд үүсэж, олон эст бүх амьдралын үндэс тавигдана." },
+      { title: "Кембрийн тэсрэлт", cal: "11-р сарын 18", desc: "Амьтад богино хугацаанд эрчимтэй төрөлжиж, хуяг, араг яс бүхий амьтны ихэнх хүрээ бий болно." },
+      { title: "Анхны сээр нуруутан, загас", cal: "11-р сарын 23", desc: "Палеозойн далайд эрүүгүй анхны загаснууд үүсэж, сээр нуруутны удам эхэлнэ." },
+      { title: "Хуурай газрын анхны ургамал", cal: "11-р сарын 26", desc: "Энгийн ургамлууд хуурай газарт тархаж, анхны хөрс болон амьдрах орчныг бүрдүүлнэ." },
+      { title: "Анхны ой ба хоёр нутагтан", cal: "12-р сарын 1", desc: "Модлог ургамлууд анхны ойг үүсгэж, дөрвөн мөчтөн амьтад уснаас хуурай газарт гарна." },
+      { title: "Анхны мөлхөгчид", cal: "12-р сарын 6", desc: "Амниот өндөг бий болсноор мөлхөгчид уснаас хол үржиж, амьдрах боломжтой болно." },
+      { title: "Перм-Триасын мөхөл", cal: "12-р сарын 11", desc: "Дэлхийн түүхэн дэх хамгийн том мөхлөөр далайн амьтдын зүйлийн ойролцоогоор 90% нь устана." },
+      { title: "Анхны үлэг гүрвэл, хөхтөн", cal: "12-р сарын 13", desc: "Үлэг гүрвэлүүд ноёрхож эхлэхийн зэрэгцээ ихэвчлэн шөнийн идэвхтэй, жижиг анхны хөхтөн амьтад үүснэ." },
+      { title: "Анхны цэцэгт ургамал", cal: "12-р сарын 21", desc: "Цэцэгт ургамал үүсэж, тоос хүртээгч шавжтай хамт хурдацтай төрөлжинө." },
+      { title: "Чиксулубын мөргөлт (K-Pg)", cal: "12-р сарын 26, ~17:00", desc: "Астероидын мөргөлтөөс болж шувуунаас бусад үлэг гүрвэл мөхөж, хөхтөн амьтад цэцэглэн хөгжих боломж нээгдэнэ." },
+      { title: "Homo төрөл үүссэн", cal: "12-р сарын 31, 18:36", desc: "Хүний анхны өвөг дээдэс Африкт үүсэж, чулуун зэвсэг хийдэг хүн төрөлтний эхлэл тавигдана." },
+      { title: "Homo sapiens үүссэн", cal: "12-р сарын 31, 23:25", desc: "Орчин үеийн хүн 12-р сарын 31-ний шөнө дунд болохоос ердөө 35 минутын өмнө үүснэ." },
+      { title: "Газар тариалан эхэлсэн", cal: "12-р сарын 31, 23:58:40", desc: "Неолитын хувьсгалаар хүн төрөлхтөн ан агнуур, түүвэрлэлтээс газар тариалан, суурин амьдралд шилжинэ." },
+      { title: "Бичигдсэн түүх эхэлсэн", cal: "12-р сарын 31, 23:59:20", desc: "Бичиг үсэг, анхны соёл иргэншлүүд 12-р сарын 31-ний шөнө дунд болохоос ердөө 40 орчим секундын өмнө үүснэ!" },
+      { title: "Аж үйлдвэрийн хувьсгал", cal: "12-р сарын 31, 23:59:58.2", desc: "Уурын хүч, механикжуулалт, дэлхийн аж үйлдвэр сүүлийн 2 секундэд Дэлхийг өөрчилнө." },
+      { title: "Орчин үеийн дижитал эрин", cal: "12-р сарын 31, 23:59:59.4", desc: "Дэлхийн 2-р дайны дараах компьютер, сансрын нислэг, интернэт бүгд сүүлийн 0.6 секундэд багтана." }
+    ];
+    const UNIT_MN = { Ga: "тэрбум жил", Ma: "сая жил", ka: "мянган жил", yrs: "жил" };
+
+    let lang = "en";
+    try { lang = localStorage.getItem("earth-lang") || ""; } catch (e) { lang = ""; }
+    if (lang !== "en" && lang !== "mn") lang = (navigator.language || "").toLowerCase().startsWith("mn") ? "mn" : "en";
+
+    const tr = (key) => UI[lang][key];
+    const eraName = (name) => (lang === "mn" ? ERA_MN[name] : name);
+    const localUnits = (str) => (lang === "mn" ? str.replace(/\b(Ga|Ma|ka|yrs)\b/, (u) => UNIT_MN[u]) : str);
+    const msText = (idx) => {
+      const ms = MILESTONES[idx];
+      return lang === "mn" ? { ...MILESTONES_MN[idx], age: localUnits(ms.age) } : ms;
+    };
+
     /* ==========================================================================
        1. CONSTANTS & LINEAR COSMIC CALENDAR MATH
        4.54 billion years = 365 days = 31,536,000 seconds (~143.9625 yrs/sec)
@@ -325,7 +398,8 @@
       return Math.max(0, (TOTAL_SECONDS - sec) * YEARS_PER_SECOND);
     }
 
-    function formatYears(ya) {
+    function formatYears(ya) { return localUnits(formatYearsEn(ya)); }
+    function formatYearsEn(ya) {
       if (ya >= 1e9) return `${(ya / 1e9).toFixed(2)} Ga`;
       if (ya >= 1e6) return `${(ya / 1e6).toFixed(ya >= 1e7 ? 1 : 2)} Ma`;
       if (ya >= 1e3) return `${(ya / 1e3).toFixed(ya >= 1e4 ? 1 : 2)} ka`;
@@ -333,32 +407,34 @@
     }
 
     function formatDurationSec(s) {
-      if (s >= 86400 * 2) return `${(s / 86400).toFixed(1)} days`;
-      if (s >= 3600 * 2) return `${(s / 3600).toFixed(1)} hours`;
-      if (s >= 120) return `${(s / 60).toFixed(1)} min`;
-      return `${s.toFixed(1)} sec`;
+      const u = lang === "mn" ? ["хоног", "цаг", "мин", "сек"] : ["days", "hours", "min", "sec"];
+      if (s >= 86400 * 2) return `${(s / 86400).toFixed(1)} ${u[0]}`;
+      if (s >= 3600 * 2) return `${(s / 3600).toFixed(1)} ${u[1]}`;
+      if (s >= 120) return `${(s / 60).toFixed(1)} ${u[2]}`;
+      return `${s.toFixed(1)} ${u[3]}`;
     }
 
     function formatBeforeMidnight(sec) {
+      const u = lang === "mn" ? [" секунд", " мин", " сек", " цаг", " хоног"] : [" seconds", "m", "s", "h", " days"];
       const rem = Math.max(0, TOTAL_SECONDS - sec);
-      if (rem < 60) return `${rem.toFixed(1)} seconds`;
+      if (rem < 60) return `${rem.toFixed(1)}${u[0]}`;
       if (rem < 3600) {
         const m = Math.floor(rem / 60);
         const s = Math.floor(rem % 60);
-        return `${m}m ${s}s`;
+        return `${m}${u[1]} ${s}${u[2]}`;
       }
       if (rem < 86400) {
         const h = Math.floor(rem / 3600);
         const m = Math.floor((rem % 3600) / 60);
-        return `${h}h ${m}m`;
+        return `${h}${u[3]} ${m}${u[1]}`;
       }
       const d = rem / 86400;
-      return `${d.toFixed(2)} days`;
+      return `${d.toFixed(2)}${u[4]}`;
     }
 
     function formatCalendar(totalSec, includeDecimals = false) {
       const sc = Math.max(0, Math.min(TOTAL_SECONDS, totalSec));
-      if (sc >= TOTAL_SECONDS) return "Dec 31, midnight (Now)";
+      if (sc >= TOTAL_SECONDS) return tr("endOfYear");
       let dayRem = Math.floor(sc / 86400);
       let mIdx = 0;
       while (mIdx < 11 && dayRem >= MONTH_DAYS[mIdx]) {
@@ -374,6 +450,10 @@
       const ampm = h24 >= 12 ? "PM" : "AM";
       const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
       const pad = (n) => String(n).padStart(2, "0");
+      if (lang === "mn") {
+        const secs = includeDecimals ? sFull.toFixed(1).padStart(4, "0") : pad(s);
+        return `${mIdx + 1}-р сарын ${day}, ${pad(h24)}:${pad(m)}:${secs}`;
+      }
       if (includeDecimals) {
         return `${MONTH_NAMES[mIdx]} ${day}, ${h12}:${pad(m)}:${sFull.toFixed(1).padStart(4, "0")} ${ampm}`;
       }
@@ -529,12 +609,12 @@
     }
 
     function formatTick(sec, mode) {
-      if (sec >= TOTAL_SECONDS) return "Midnight";
+      if (sec >= TOTAL_SECONDS) return tr("midnight");
       if (mode === "day") {
         let rem = Math.floor(sec / 86400);
         let m = 0;
         while (m < 11 && rem >= MONTH_DAYS[m]) { rem -= MONTH_DAYS[m]; m++; }
-        return `${MONTH_NAMES[m]} ${rem + 1}`;
+        return lang === "mn" ? `${m + 1}/${rem + 1}` : `${MONTH_NAMES[m]} ${rem + 1}`;
       }
       const sod = sec % 86400;
       const h24 = Math.floor(sod / 3600);
@@ -543,6 +623,7 @@
       const ampm = h24 >= 12 ? "PM" : "AM";
       const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
       const p = (n) => String(n).padStart(2, "0");
+      if (lang === "mn") return mode === "sec" ? `${p(h24)}:${p(m)}:${p(s)}` : `${p(h24)}:${p(m)}`;
       if (mode === "hour" || mode === "min") return `${h12}:${p(m)} ${ampm}`;
       return `${h12}:${p(m)}:${p(s)}`;
     }
@@ -576,7 +657,7 @@
           ctx.fillStyle = cssVar("--text-secondary");
           ctx.font = '600 10px "JetBrains Mono", monospace';
           ctx.textAlign = "center";
-          ctx.fillText(era.name.toUpperCase(), x1 + (x2 - x1) / 2, topY + 18);
+          ctx.fillText(eraName(era.name).toUpperCase(), x1 + (x2 - x1) / 2, topY + 18);
         }
       });
 
@@ -594,7 +675,9 @@
             ctx.strokeStyle = cssVar("--grid-major");
             ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, axisY); ctx.stroke();
             ctx.fillStyle = cssVar("--text-muted");
-            ctx.fillText(MONTH_NAMES[m].toUpperCase(), x + 16, axisY + 18);
+            const label = lang !== "mn" ? MONTH_NAMES[m].toUpperCase() : w / 12 > 56 ? `${m + 1}-р сар` : String(m + 1);
+            ctx.textAlign = "left";
+            ctx.fillText(label, x + 6, axisY + 18);
           }
           acc += MONTH_DAYS[m] * 86400;
         }
@@ -635,7 +718,7 @@
           ctx.fillStyle = cssVar("--accent-cyan");
           ctx.font = '700 10px "JetBrains Mono", monospace';
           ctx.textAlign = rx > w - 120 ? "right" : "left";
-          ctx.fillText("40 SEC LEFT", rx + (rx > w - 120 ? -6 : 6), topY + 38);
+          ctx.fillText(tr("left40"), rx + (rx > w - 120 ? -6 : 6), topY + 38);
         }
       }
 
@@ -685,7 +768,7 @@
       );
       visible.forEach((v) => {
         ctx.font = `${isActive(v) ? "700" : "500"} 11px "Inter", sans-serif`;
-        v.tw = ctx.measureText(v.ms.title).width;
+        v.tw = ctx.measureText(msText(v.idx).title).width;
         v.edge = v.x + 9 + v.tw > w - 2;
       });
       const layout = (order, edgeBase) => {
@@ -734,7 +817,7 @@
         ctx.font = `${active ? "700" : "500"} 11px "Inter", sans-serif`;
         ctx.fillStyle = active ? cssVar("--text-primary") : cssVar("--text-secondary");
         ctx.textAlign = "left";
-        ctx.fillText(ms.title, v.x1, pinY + 4);
+        ctx.fillText(msText(v.idx).title, v.x1, pinY + 4);
       });
 
       // 6. Cursor crosshair
@@ -782,15 +865,20 @@
     /* ==========================================================================
        5. INSPECTOR DRAWER & CONTROLS
        ========================================================================== */
+    function fillInspector() {
+      const ms = MILESTONES[selectedIdx];
+      const txt = msText(selectedIdx);
+      document.getElementById("insEraBadge").textContent = eraName(ms.era);
+      document.getElementById("insTitle").textContent = txt.title;
+      document.getElementById("insCal").textContent = txt.cal;
+      document.getElementById("insAge").textContent = txt.age;
+      document.getElementById("insBeforeMidnight").textContent = formatBeforeMidnight(ms.sec);
+      document.getElementById("insDesc").textContent = txt.desc;
+    }
+
     function openInspector(idx) {
       selectedIdx = idx;
-      const ms = MILESTONES[idx];
-      document.getElementById("insEraBadge").textContent = ms.era;
-      document.getElementById("insTitle").textContent = ms.title;
-      document.getElementById("insCal").textContent = ms.cal;
-      document.getElementById("insAge").textContent = ms.age;
-      document.getElementById("insBeforeMidnight").textContent = formatBeforeMidnight(ms.sec);
-      document.getElementById("insDesc").textContent = ms.desc;
+      fillInspector();
       drawer.classList.remove("closed");
       render();
     }
@@ -839,10 +927,19 @@
     const measureBanner = document.getElementById("measureBanner");
     const measureText = document.getElementById("measureText");
 
+    function updateMeasureText() {
+      if (measureA === null) measureText.textContent = tr("pointA");
+      else if (measureB === null) measureText.textContent = tr("pointB");
+      else {
+        const diffSec = Math.abs(measureB - measureA);
+        measureText.textContent = `Δ = ${formatDurationSec(diffSec)} (${formatYears(diffSec * YEARS_PER_SECOND)})`;
+      }
+    }
+
     function resetMeasure() {
       measureA = null;
       measureB = null;
-      measureText.textContent = "Click point A on timeline";
+      updateMeasureText();
       render();
     }
 
@@ -915,9 +1012,12 @@
 
         if (closest !== -1 && !measureMode) {
           const ms = MILESTONES[closest];
-          document.getElementById("ttCal").textContent = ms.cal;
-          document.getElementById("ttTitle").textContent = ms.title;
-          document.getElementById("ttMeta").textContent = `${ms.age} · ${formatBeforeMidnight(ms.sec)} before midnight`;
+          const txt = msText(closest);
+          document.getElementById("ttCal").textContent = txt.cal;
+          document.getElementById("ttTitle").textContent = txt.title;
+          document.getElementById("ttMeta").textContent = lang === "mn"
+            ? `${txt.age} · шөнө дунд хүртэл ${formatBeforeMidnight(ms.sec)}`
+            : `${txt.age} · ${formatBeforeMidnight(ms.sec)} before midnight`;
           tooltip.style.left = `${Math.max(120, Math.min(r.width - 120, mouseX))}px`;
           tooltip.style.top = `${Math.max(60, e.clientY - r.top)}px`;
           tooltip.style.opacity = "1";
@@ -933,15 +1033,9 @@
     });
 
     function measureTap(sec) {
-      if (measureA !== null && measureB === null) {
-        measureB = sec;
-        const diffSec = Math.abs(measureB - measureA);
-        measureText.textContent = `Δ = ${formatDurationSec(diffSec)} (${formatYears(diffSec * YEARS_PER_SECOND)})`;
-      } else {
-        measureA = sec;
-        measureB = null;
-        measureText.textContent = "Click point B to measure";
-      }
+      if (measureA !== null && measureB === null) measureB = sec;
+      else { measureA = sec; measureB = null; }
+      updateMeasureText();
       render();
     }
 
@@ -1058,14 +1152,40 @@
     ERAS.forEach((era) => {
       const btn = document.createElement("button");
       btn.className = "flex items-center gap-1.5 hover:opacity-100 opacity-80 transition cursor-pointer shrink-0";
-      btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-sm" style="background:${era.color}"></span><span>${era.name}</span>`;
+      btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-sm" style="background:${era.color}"></span><span data-era="${era.name}">${era.name}</span>`;
       btn.addEventListener("click", () => animateTo(era.startSec, era.endSec));
       legendEl.appendChild(btn);
     });
 
+    // Language switch
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.title = tr("title");
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = tr(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = tr(el.dataset.i18nTitle); });
+      document.querySelectorAll("[data-era]").forEach((el) => { el.textContent = eraName(el.dataset.era); });
+      const langBtn = document.getElementById("langBtn");
+      langBtn.textContent = lang === "mn" ? "EN" : "МН";
+      langBtn.lang = lang === "mn" ? "en" : "mn";
+      langBtn.title = lang === "mn" ? "Switch to English" : "Монгол хэл рүү шилжих";
+      document.getElementById("hudCursorTime").textContent = tr("hover");
+      document.getElementById("hudCursorAge").textContent = "—";
+      tooltip.style.opacity = "0";
+      updateMeasureText();
+      fillInspector();
+      resize();
+    }
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "mn" ? "en" : "mn";
+      try { localStorage.setItem("earth-lang", lang); } catch (e) { /* storage unavailable */ }
+      applyLang();
+    });
+    // Redraw the canvas once web fonts (including Cyrillic) arrive
+    if (document.fonts) document.fonts.addEventListener("loadingdone", () => render());
+
     // Init
     window.addEventListener("resize", resize);
-    resize();
+    applyLang();
   </script>
 </body>
 </html>
